@@ -1,0 +1,71 @@
+{
+  "variables-1": {
+    "version": 1,
+    "topic": "variables",
+    "prompt": "x = 2; y = x; x = 5。此时 y 的值是多少？",
+    "answer": "2",
+    "basis": "y 在赋值时取得值2；后续重新绑定x不会改变y。",
+    "resource_ids": [
+      "py-intro"
+    ]
+  },
+  "conditions-1": {
+    "version": 1,
+    "topic": "conditions",
+    "prompt": "x = 3。条件 x > 5 为真还是假？请回答 真 或 假。",
+    "answer": "假",
+    "basis": "3不大于5，因此条件为假。",
+    "resource_ids": [
+      "py-control"
+    ]
+  },
+  "loops-1": {
+    "version": 1,
+    "topic": "loops",
+    "prompt": "for i in range(3): print(i) 会打印几个数字？只填数量。",
+    "answer": "3",
+    "basis": "range(3)依次产生0、1、2，共3个值。",
+    "resource_ids": [
+      "py-control"
+    ]
+  },
+  "functions-1": {
+    "version": 1,
+    "topic": "functions",
+    "prompt": "阅读代码（不需要运行）：\ndef double(x):\n    return x * 2\n\nresult = double(3)\n\nresult的值是多少？只填数值。",
+    "answer": "6",
+    "basis": "实参3传给形参x，return返回3*2的值6，赋给result。",
+    "resource_ids": [
+      "py-functions"
+    ],
+    "source_refs": [
+      "https://docs.python.org/zh-cn/3.11/tutorial/controlflow.html#defining-functions"
+    ]
+  },
+  "functions-2": {
+    "version": 1,
+    "topic": "functions",
+    "prompt": "阅读代码（不需要运行）：\ndef show(x):\n    print(x)\n\nresult = show(3)\n\n问result的值，不是屏幕打印内容。只填Python值。",
+    "answer": "None",
+    "basis": "print显示3，但函数没有return语句，隐式返回None，所以result为None。",
+    "resource_ids": [
+      "py-functions"
+    ],
+    "source_refs": [
+      "https://docs.python.org/zh-cn/3.11/tutorial/controlflow.html#defining-functions"
+    ]
+  },
+  "functions-3": {
+    "version": 1,
+    "topic": "functions",
+    "prompt": "阅读代码（不需要运行）：\ndef add(a, b):\n    return a + b\n\nresult = add(2, 5)\n\nresult的值是多少？只填数值。",
+    "answer": "7",
+    "basis": "位置实参2和5分别对应a、b，return返回2+5的值7。",
+    "resource_ids": [
+      "py-functions"
+    ],
+    "source_refs": [
+      "https://docs.python.org/zh-cn/3.11/tutorial/controlflow.html#defining-functions"
+    ]
+  }
+}

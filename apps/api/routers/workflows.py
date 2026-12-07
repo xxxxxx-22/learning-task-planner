@@ -153,7 +153,7 @@ async def save_study_plan(
         asset_type="study_plan",
         title=body.title or "Study Plan",
         content={"markdown": body.markdown},
-        metadata={"source": "workflow_compat"},
+        metadata={"source": "workflow_compat", "approval_status": "draft", "active": False},
         replace_batch_id=body.replace_batch_id,
     )
     await db.commit()

@@ -275,7 +275,7 @@ export function PendingApprovalsSection({
                 </div>
                 <div className="flex shrink-0 gap-1.5">
                   <Button size="sm" variant="outline" disabled={actingTasks.has(task.id)} onClick={() => onActOnTask(task.id, "reject")}>{t("home.pendingApprovals.reject")}</Button>
-                  <Button size="sm" disabled={actingTasks.has(task.id)} onClick={() => onActOnTask(task.id, "approve")}>{t("home.pendingApprovals.approve")}</Button>
+                  <Button size="sm" disabled={actingTasks.has(task.id)} onClick={() => onActOnTask(task.id, "approve")}>允许执行代理任务（不确认计划）</Button>
                 </div>
               </div>
             </div>

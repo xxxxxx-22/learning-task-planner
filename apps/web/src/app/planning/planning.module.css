@@ -1,0 +1,41 @@
+.page{max-width:1440px;margin:auto;padding:26px 40px 40px;color:var(--foreground);font-family:system-ui,sans-serif}.header{display:flex;justify-content:space-between;font-size:14px;color:var(--muted-foreground);gap:15px}.header a{color:var(--brand)}.hero{display:flex;justify-content:space-between;gap:24px;padding:38px 0 30px;align-items:center}.hero h1{font-size:clamp(26px,3vw,38px);font-weight:700;margin:9px 0 12px;letter-spacing:-.04em}.hero p{color:var(--muted-foreground);line-height:1.7}.kicker{font-size:14px;color:var(--brand)!important;font-weight:600}.version{padding-left:30px;border-left:2px solid var(--brand);min-width:145px;color:var(--muted-foreground);font-size:14px}.version strong{display:block;font-size:28px;color:var(--foreground);margin-top:7px}.courseBar{display:flex;align-items:end;gap:16px;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:24px}.courseBar label{flex:1}.page label{display:block;font-size:14px;font-weight:500}.page input:not([type=checkbox]),.page select,.page textarea{display:block;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground);margin-top:7px;font-size:15px;line-height:1.5;min-height:43px}.page textarea{resize:vertical}.page input:focus,.page select:focus,.page textarea:focus,.page button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.page label small{display:block;color:var(--muted-foreground);font-weight:400;line-height:1.6;margin-top:5px}.page button{padding:10px 15px;border-radius:8px;background:var(--brand);color:var(--brand-foreground);font-size:14px;font-weight:600;cursor:pointer;min-height:43px}.page button.secondary{background:var(--muted);color:var(--foreground);border:1px solid var(--border)}.page button:disabled{opacity:.45;cursor:not-allowed}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:38px}.editor,.review{min-width:0}.page h2{font-size:20px;font-weight:650;margin:22px 0 12px}.page fieldset{min-width:0;border:0;padding:0}.editor>fieldset>label,.two,.three{margin-bottom:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px}.page .task{border:1px solid var(--border);border-radius:12px;padding:16px;margin:15px 0}.task legend{padding:0 5px;font-size:13px;color:var(--muted-foreground)}.task label{margin-bottom:12px}.task .two,.task .three{margin-bottom:0}.check{display:flex!important;align-items:center;gap:8px;font-weight:400!important;line-height:1.6}.check input{width:17px;height:17px;accent-color:var(--brand);flex-shrink:0}.check a{color:var(--brand);text-decoration:underline;font-size:12px}.resourceChoice{font-size:14px;margin-bottom:15px}.resourceChoice .check{margin-top:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.muted,.empty{font-size:14px;color:var(--muted-foreground);line-height:1.8;margin:10px 0 14px}.review>section{border-top:1px solid var(--border);padding:0 0 22px;margin-bottom:15px}.review p{font-size:14px;line-height:1.8;overflow-wrap:anywhere;margin:10px 0}.info,.success,.error{padding:11px 14px;border-radius:7px;font-size:14px;line-height:1.7;margin:12px 0}.info{background:color-mix(in srgb,var(--brand) 9%,var(--background))}.success{background:#e5f4eb;color:#17482b}.error{background:#fff0ed;color:#872c1b}.diff{max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:8px}.diff>div{padding:13px;border-bottom:1px solid var(--border);font-size:13px}.diff .two{margin:0;gap:12px}.diff p{background:var(--muted);padding:9px;border-radius:5px;font-size:13px;white-space:pre-wrap}.diff p:last-child{background:color-mix(in srgb,var(--brand) 8%,var(--background))}.history{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding:14px 0;font-size:14px}.history p{margin:4px 0}.history small{font-size:12px;color:var(--muted-foreground)}.explanation{white-space:pre-wrap;border-left:3px solid var(--brand);padding-left:12px}.feedback{border-left:3px solid var(--border);padding-left:15px;margin:16px 0}.feedback label{margin-bottom:12px}.footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted-foreground)}@media(max-width:900px){.page{padding:20px}.layout{grid-template-columns:1fr}.hero{align-items:start}.courseBar{flex-wrap:wrap}.courseBar label{min-width:200px}.version{min-width:100px;padding-left:15px}.two{gap:10px}.review{border-top:2px solid var(--brand)}}@media(max-width:500px){.hero{display:block}.version{margin-top:20px}.two,.three{grid-template-columns:1fr}.courseBar{display:block}.courseBar label{margin-bottom:12px}.page h2{font-size:19px}.actions button{width:100%}.header{font-size:12px}}
+
+.page .hero{padding-bottom:16px;margin-bottom:16px}.page .hero h1{font-size:26px;line-height:1.3}.page .hero .kicker{display:none}.page .hero p{font-size:14px}.page .task a{color:var(--brand);text-decoration:underline}.page details{padding:12px 0}.page details summary{cursor:pointer;font-size:14px}
+
+.page .learningLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 28px;
+  align-items: start;
+}
+.learningPanel, .exercise, .answerResult {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.learningPanel h2 { margin-top: 0; }
+.learningPanel h3, .answerResult h4 { font-weight: 650; }
+.learningPanel > h3 { margin-top: 24px; }
+.learningPanel label { margin: 14px 0; }
+.learningPanel button { margin: 6px 8px 4px 0; }
+.exercise { margin-top: 18px; }
+.questionPrompt {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  margin: 12px 0;
+  padding: 14px;
+  background: var(--muted);
+  border-radius: 8px;
+  font-family: ui-monospace, monospace;
+}
+.answerResult {
+  margin-top: 16px;
+  background: color-mix(in srgb, var(--brand) 8%, var(--background));
+}
+.answerResult p { margin-top: 8px; }
+@media (max-width: 800px) {
+  .page .learningLayout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .learningPanel, .exercise, .answerResult { padding: 14px; }
+}

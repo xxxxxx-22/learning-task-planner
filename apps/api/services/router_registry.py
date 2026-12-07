@@ -27,11 +27,13 @@ from routers import (
     upload,
     usage,
     workflows,
+    negotiated_plans,
     wrong_answers,
 )
 
 
 CORE_ROUTERS = (
+    (negotiated_plans.router, "/api/negotiated-plans", ["negotiated-planning"]),
     (health.router, "/api", ["health"]),
     (upload.router, "/api/content", ["content"]),
     (chat.router, "/api/chat", ["chat"]),

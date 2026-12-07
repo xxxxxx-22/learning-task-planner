@@ -1,0 +1,33 @@
+{
+  "py-control": {
+    "title": "Python 官方教程：控制流",
+    "url": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html",
+    "topics": [
+      "conditions",
+      "loops"
+    ],
+    "scope": "基础条件与循环章节",
+    "reviewed_at": "2026-11-05"
+  },
+  "py-intro": {
+    "title": "Python 官方教程：非正式介绍",
+    "url": "https://docs.python.org/zh-cn/3/tutorial/introduction.html",
+    "topics": [
+      "variables"
+    ],
+    "scope": "数字、字符串和列表基础",
+    "reviewed_at": "2026-11-05"
+  },
+  "py-functions": {
+    "title": "4.8. 定义函数",
+    "url": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html#defining-functions",
+    "topics": [
+      "functions"
+    ],
+    "scope": "4.8. 定义函数",
+    "reviewed_at": "2026-11-24",
+    "source_url": "https://docs.python.org/zh-cn/3/tutorial/",
+    "reason": "实际官方目录检索并核查页面及锚点；适用于简单定义、调用、参数与返回值的试读，非效果保证。",
+    "verification": "target_page_and_anchor"
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ConfirmedPlanNotice } from "./plan/confirmed-plan-notice";
 import { lazy } from "react";
 import { useWorkspaceStore } from "@/store/workspace";
 import type { LearningMode } from "@/lib/block-system/types";
@@ -52,7 +53,7 @@ export function PlanSection({
         : "plan");
 
   return (
-    <TabbedSection tabs={tabs} defaultTab={resolvedDefaultTab} testId="plan-section">
+    <><ConfirmedPlanNotice courseId={courseId} /><TabbedSection tabs={tabs} defaultTab={resolvedDefaultTab} testId="plan-section">
       {(activeTab) => (
         <>
           {activeTab === "plan" ? (
@@ -67,6 +68,6 @@ export function PlanSection({
           {activeTab === "tasks" ? <ActivityView courseId={courseId} /> : null}
         </>
       )}
-    </TabbedSection>
+    </TabbedSection></>
   );
 }

@@ -22,7 +22,7 @@ export function SavedPlansList({
     <div className="space-y-2">
       {plans.map((plan) => (
         <div key={plan.id} className="rounded-2xl card-shadow p-3.5">
-          <p className="text-sm font-medium text-foreground">{plan.name}</p>
+          <p className="text-sm font-medium text-foreground">{plan.name} · 旧版草稿 / 历史材料（未确认生效）</p>
           <p className="text-xs text-muted-foreground mt-1">
             {tf("plan.createdAt", {
               date: new Date(plan.created_at).toLocaleDateString(undefined, {

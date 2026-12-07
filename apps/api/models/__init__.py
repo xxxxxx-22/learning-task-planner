@@ -24,6 +24,7 @@ from models.notification import Notification
 from models.cognitive_baseline import CognitiveBaseline
 from models.usage_event import UsageEvent
 from models.intervention_outcome import InterventionOutcome
+from models.negotiated_plan import NegotiatedPlan, PlanProposal, PlanningRound, DiagnosticAttempt, DiagnosticReview, LearningLog, CheckSchedule
 
 __all__ = [
     "User",

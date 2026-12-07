@@ -112,7 +112,7 @@ class PlanAgent(ReActMixin, BaseAgent):
                 course_id=ctx.course_id,
                 name=ctx.user_message[:100],
                 scene_id=ctx.scene,
-                tasks={"markdown": ctx.response, "source_message": ctx.user_message},
+                tasks={"markdown": ctx.response, "source_message": ctx.user_message, "approval_status": "draft", "active": False},
             )
             db.add(plan)
             await save_generated_asset(
@@ -122,7 +122,7 @@ class PlanAgent(ReActMixin, BaseAgent):
                 asset_type="study_plan",
                 title=ctx.user_message[:100] or "Study Plan",
                 content={"markdown": ctx.response},
-                metadata={"scene_id": ctx.scene, "source_message": ctx.user_message},
+                metadata={"scene_id": ctx.scene, "source_message": ctx.user_message, "approval_status": "draft", "active": False},
             )
             await db.flush()
             logger.info("Study plan saved for user=%s course=%s", ctx.user_id, ctx.course_id)

@@ -14,6 +14,8 @@ class StudyPlanResponse(BaseModel):
     course_id: uuid.UUID
     name: str
     scene_id: Optional[str] = None
+    approval_status: str = "legacy_draft"
+    active: bool = False
     tasks: dict
     created_at: datetime
     updated_at: datetime

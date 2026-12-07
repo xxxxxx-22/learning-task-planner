@@ -218,7 +218,7 @@ export function ActivityView({ courseId }: ActivityViewProps) {
                     <GuidedSessionButton task={tk} courseId={courseId} t={t} />
                   </div>
                   <div className="flex gap-1.5 shrink-0">
-                    <Button size="sm" disabled={acting.has(tk.id)} onClick={() => act(tk.id, approveAgentTask)}>{t("activity.approve")}</Button>
+                    <Button size="sm" disabled={acting.has(tk.id)} onClick={() => act(tk.id, approveAgentTask)}>允许执行代理任务（不确认计划）</Button>
                     <Button size="sm" variant="outline" disabled={acting.has(tk.id)} onClick={() => act(tk.id, rejectAgentTask)}>{t("activity.reject")}</Button>
                   </div>
                 </div>

@@ -70,3 +70,8 @@ source-release/
 
 # Isolated native build/audit tools
 .venv-build/
+
+# Share the course VS Code task only.
+!.vscode/
+.vscode/*
+!.vscode/tasks.json

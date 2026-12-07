@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "topics": {
+    "variables": {
+      "title": "变量",
+      "enabled": true,
+      "prerequisites": [],
+      "search_terms": [
+        "数字",
+        "文本",
+        "列表",
+        "第一步"
+      ],
+      "content_scope": [
+        "解释变量赋值和基本表达式"
+      ],
+      "sources": [],
+      "scope_basis": "项目配置的内容覆盖提示，不是所有学习者固定的学习结果；原三主题待迁移核对。"
+    },
+    "conditions": {
+      "title": "条件",
+      "enabled": true,
+      "prerequisites": [
+        "variables"
+      ],
+      "search_terms": [
+        "if 语句",
+        "if语句"
+      ],
+      "content_scope": [
+        "解释基本条件判断"
+      ],
+      "sources": [],
+      "scope_basis": "项目配置的内容覆盖提示，不是所有学习者固定的学习结果；原三主题待迁移核对。"
+    },
+    "loops": {
+      "title": "循环",
+      "enabled": true,
+      "prerequisites": [
+        "variables"
+      ],
+      "search_terms": [
+        "for 语句",
+        "for语句",
+        "range()",
+        "break",
+        "循环的"
+      ],
+      "content_scope": [
+        "跟踪循环变量并解释停止条件"
+      ],
+      "sources": [],
+      "scope_basis": "项目配置的内容覆盖提示，不是所有学习者固定的学习结果；原三主题待迁移核对。"
+    },
+    "functions": {
+      "title": "函数",
+      "enabled": true,
+      "prerequisites": [
+        "variables"
+      ],
+      "search_terms": [
+        "定义函数"
+      ],
+      "content_scope": [
+        "def定义与调用简单函数",
+        "简单位置参数、形参与实参的对应",
+        "return返回结果及接收返回值",
+        "打印输出与返回值的区别、隐式返回None"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.python.org/zh-cn/3.11/tutorial/controlflow.html#defining-functions",
+          "section": "4.7 定义函数",
+          "checked_at": "2026-11-24",
+          "supports": [
+            "def与调用",
+            "参数传递",
+            "返回值与None"
+          ]
+        },
+        {
+          "url": "https://docs.python.org/zh-cn/3.11/reference/simple_stmts.html#the-return-statement",
+          "section": "return语句",
+          "checked_at": "2026-11-24",
+          "supports": [
+            "return语义"
+          ]
+        },
+        {
+          "url": "https://docs.python.org/zh-cn/3.11/library/functions.html#print",
+          "section": "print",
+          "checked_at": "2026-11-24",
+          "supports": [
+            "打印到文本流"
+          ]
+        }
+      ],
+      "scope_basis": "基于Python3.11官方教程4.7及语言文档提取入门覆盖；参数/返回值由负责人明确纳入。变量作为先修为项目教学设计判断，非官方规定课程顺序。暂不覆盖递归、装饰器、闭包和复杂参数规则，是汇报范围控制。"
+    }
+  }
+}

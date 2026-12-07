@@ -46,6 +46,10 @@ const nextConfig: NextConfig = {
       // beforeFiles ensures the API proxy runs before Next.js file matching
       // and trailing slash normalization, preventing 308 redirect races.
       beforeFiles: [
+        // Keep course collection creation on the same origin instead of exposing
+        // FastAPI's absolute trailing-slash redirect to browser clients.
+        { source: "/api/courses", destination: `${API_URL}/courses/` },
+        { source: "/api/courses/", destination: `${API_URL}/courses/` },
         {
           // FastAPI serves chat SSE on `/api/chat/` and responds with an
           // absolute 307 redirect if the trailing slash is lost. Handle chat
