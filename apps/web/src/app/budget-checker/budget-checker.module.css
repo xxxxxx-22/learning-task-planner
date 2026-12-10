@@ -1,0 +1,162 @@
+.page {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 60px);
+  line-height: 1.6;
+}
+
+.nav a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.header {
+  margin-block: 28px 32px;
+}
+
+.header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.header p,
+.panelHeader p {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 30px);
+  background: var(--card);
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.days {
+  display: grid;
+  gap: 16px;
+  margin-block: 20px;
+}
+
+.day {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.day legend {
+  padding-inline: 6px;
+  font-weight: 650;
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inputs label {
+  font-size: 0.9rem;
+}
+
+.inputs input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: var(--background);
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.inputs input[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+.page :is(a, input, button):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.result,
+.over {
+  margin-top: 10px;
+  font-weight: 650;
+}
+
+.over {
+  color: var(--destructive);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.actions button:first-child {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--brand-foreground);
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.summary {
+  background: color-mix(in srgb, var(--brand) 9%, var(--card));
+}
+
+.summary dl {
+  margin-top: 16px;
+}
+
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-block: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.summary dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
