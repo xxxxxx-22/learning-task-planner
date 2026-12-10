@@ -115,7 +115,7 @@ function PlanningPageContent() {
   }); }
 
   return <div className={styles.page}>
-    <header className={styles.header}><Link href="/">← 返回课程</Link><span>学习支持 / 协商规划</span></header>
+    <header className={styles.header}><Link href="/">← 返回课程</Link><Link href="/budget-checker">学习时间预算检查器</Link></header>
     <section className={styles.hero}><div><p className={styles.kicker}>先判断，再共同决定</p><h1>让学习计划跟得上真实进展</h1><p>记录目标、时间和学习反馈。先核对依据，再决定是否调整。</p></div><div className={styles.version}>当前生效<br /><strong>{view?.active ? `v${view.version}` : "尚无计划"}</strong></div></section>
     <section className={styles.courseBar} aria-label="课程选择">
       <label>当前课程<select value={course} disabled={locked} onChange={e => setCourse(e.target.value)}><option value="">请选择课程</option>{courses.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
