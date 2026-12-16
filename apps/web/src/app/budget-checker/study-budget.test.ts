@@ -35,6 +35,22 @@ describe("study budget calculations", () => {
     });
   });
 
+  it("counts each overrun even when the overall budget has time left", () => {
+    const result = checkStudyBudget([
+      { available: "60", planned: "90" },
+      { available: "30", planned: "45" },
+      { available: "90", planned: "30" },
+    ]);
+
+    expect(result.days.map((day) => day.remaining)).toEqual([-30, -15, 60]);
+    expect(result.totals).toEqual({
+      available: 180,
+      planned: 165,
+      remaining: 15,
+      overBudgetDays: 2,
+    });
+  });
+
   it("accepts exact, zero, and full-day budgets without reporting an overrun", () => {
     const result = checkStudyBudget([
       { available: " 60 ", planned: "60" },
