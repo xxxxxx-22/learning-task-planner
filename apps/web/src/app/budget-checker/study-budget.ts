@@ -11,6 +11,10 @@ function readMinutes(input: string): number | null {
 }
 
 export function checkStudyBudget(inputs: BudgetInput[]) {
+  if (inputs.length < 1 || inputs.length > MAX_STUDY_DAYS) {
+    throw new RangeError(`Study budget must contain 1 to ${MAX_STUDY_DAYS} days.`);
+  }
+
   let availableTotal = 0;
   let plannedTotal = 0;
   let overBudgetDays = 0;

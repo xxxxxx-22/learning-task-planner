@@ -2,6 +2,24 @@ import { describe, expect, it } from "vitest";
 import { checkStudyBudget } from "./study-budget";
 
 describe("study budget calculations", () => {
+  it.each([0, 15])("rejects a budget of %i days before calculating totals", (length) => {
+    const inputs = Array.from({ length }, () => ({ available: "60", planned: "45" }));
+    expect(() => checkStudyBudget(inputs)).toThrow(RangeError);
+  });
+
+  it.each([1, 14])("includes every day in a valid %i-day budget", (length) => {
+    const inputs = Array.from({ length }, () => ({ available: "60", planned: "45" }));
+    const result = checkStudyBudget(inputs);
+
+    expect(result.days).toHaveLength(length);
+    expect(result.totals).toEqual({
+      available: 60 * length,
+      planned: 45 * length,
+      remaining: 15 * length,
+      overBudgetDays: 0,
+    });
+  });
+
   it("reports a daily overrun even when the total budget balances", () => {
     const result = checkStudyBudget([
       { available: "60", planned: "90" },
