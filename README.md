@@ -25,7 +25,7 @@ npm ci --no-audit --no-fund
 npm run check:planning
 ```
 
-## 需求契约与验收
+## 主规划流程的需求契约
 
 | 需求 | Given | When | Then |
 | --- | --- | --- | --- |
@@ -36,11 +36,17 @@ npm run check:planning
 
 ## 任务 3 · 学习时间预算检查器
 
-学习者想在排课前知道每天有没有时间完成学习任务。每天填写可用分钟和计划投入分钟，即可看到每天和全部日期的预算结果。
+### 为什么要单独试算
+
+试用学习计划时，错题补练让第 1 天的任务超出了当天预算。主流程的 PL-02 会拦截超时草稿。学习者在修改正式计划之前，还需要知道把多少分钟挪到哪一天才合适。
+
+检查器沿用 PL-02 的逐日判断原则，用[独立的计算函数](apps/web/src/app/budget-checker/study-budget.ts)比较每天的可用时间与计划投入。学习者可以反复试算，无需调用模型或改动生效计划。开发时也能单独测试日期增减、输入错误和天数边界。
+
+### 预算检查器的验收条件
 
 **输入与规则**　支持 1 至 14 天，每天两个 0 至 1440 的整数分钟数。日期按出现顺序编号。逐日差额为可用分钟减计划分钟，负值表示超时。总差额展示全部时间的差值，其他天的空余时间不会消除当天的超时提示。
 
-**边界**　输入和计算保留在当前页面，刷新后恢复示例。检查器无需课程、后端或模型，计算过程不保存或修改原学习计划。
+**数据范围**　试算无需选择课程，输入仅保留在当前页面，刷新后恢复示例。主规划流程继续执行原有的服务端校验。
 
 | 场景 | Given | When | Then |
 | --- | --- | --- | --- |
@@ -64,6 +70,8 @@ npm run dev -- --hostname 127.0.0.1 --port 3017
 
 运行 `npm run check:planning` 可一起检查预算逻辑、表单交互和原有规划用例，并执行 TypeScript 类型检查。
 
-## 最终提交时补入的链接
+### 需求与交付记录
 
-发布前用实际 URL 填入 Issue 或看板、特性 PR、主分支合并提交和通过的 Actions 运行。补齐从干净副本运行完整项目的说明及本机无凭据方案。将负责人审阅后的反思置于 `docs/Reflection.md`。此 README 为候选草案，部署及 GitHub 执行状态以上述实际证据为准。
+[统一检查入口 #13](https://github.com/xxxxxx-22/learning-task-planner/issues/13) · [预算检查器验收 #15](https://github.com/xxxxxx-22/learning-task-planner/issues/15) · [特性分支 PR #14](https://github.com/xxxxxx-22/learning-task-planner/pull/14) · [提交历史](https://github.com/xxxxxx-22/learning-task-planner/pull/14/commits) · [自动化检查](https://github.com/xxxxxx-22/learning-task-planner/pull/14/checks)
+
+**当前，`/budget-checker` 在浏览器内独立计算，可与 `/planning` 双向跳转。后续计划将试算结果带入主规划草稿，由后端重新校验，用户确认后再保存到正式计划。**
