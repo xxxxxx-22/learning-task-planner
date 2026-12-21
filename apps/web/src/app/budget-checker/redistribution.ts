@@ -1,6 +1,12 @@
 import type { checkStudyBudget } from "./study-budget";
 
-type Move = { from: number; to: number; minutes: number };
+type Move = {
+  from: number;
+  to: number;
+  minutes: number;
+  excess: number;
+  capacity: number;
+};
 
 export function previewRedistribution({ days, totals }: ReturnType<typeof checkStudyBudget>) {
   if (!totals) return null;
@@ -21,11 +27,14 @@ export function previewRedistribution({ days, totals }: ReturnType<typeof checkS
       for (const to of [from + distance, from - distance]) {
         if (to < 0 || to >= days.length || balance[to] <= 0) continue;
         const minutes = Math.min(-balance[from], balance[to]);
+        moves.push({
+          from: from + 1, to: to + 1, minutes,
+          excess: -balance[from], capacity: balance[to],
+        });
         plan[from] -= minutes;
         plan[to] += minutes;
         balance[from] += minutes;
         balance[to] -= minutes;
-        moves.push({ from: from + 1, to: to + 1, minutes });
         if (balance[from] === 0) break;
       }
     }

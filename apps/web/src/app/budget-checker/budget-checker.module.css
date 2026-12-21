@@ -218,11 +218,20 @@
 }
 
 .moves li {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 0.78fr 1fr;
+  text-align: center;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  gap: 6px;
   padding-block: 14px;
+}
+
+.moves small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--soft-text);
+  text-wrap: balance;
 }
 
 .moves li + li {
@@ -231,12 +240,11 @@
 
 .arrow {
   position: relative;
-  width: 32%;
   text-align: center;
   font-size: 0.9rem;
   border-bottom: 2px solid;
   padding-bottom: 3px;
-  margin-top: -10px;
+  margin-top: -6px;
 }
 
 .arrow::after {

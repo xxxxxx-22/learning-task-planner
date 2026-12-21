@@ -12,13 +12,11 @@ type PreviewProps = {
   onUndo: () => void;
 };
 
-function remainingLabel(minutes: number) {
+export function remainingLabel(minutes: number) {
   if (minutes < 0) return `超出 ${-minutes} 分钟`;
   if (minutes > 0) return `剩余 ${minutes} 分钟`;
   return "刚好用完";
 }
-
-export { remainingLabel };
 
 export default function RedistributionPreview({
   budget: { days, totals }, preview, kept, canUndo, onKeep, onApply, onUndo,
@@ -46,7 +44,6 @@ export default function RedistributionPreview({
 
   const { moves, plan, balance, shortfall, canApply, overBudgetDays } = preview;
   const moved = moves.reduce((sum, move) => sum + move.minutes, 0);
-  const first = moves[0];
   return (
     <>
       <div className={styles.row}>
@@ -55,20 +52,16 @@ export default function RedistributionPreview({
           {canApply ? "可解决全部超时" : `还缺 ${shortfall} 分钟`}
         </strong>
       </div>
-      {first && canApply && moves.length === 1 ? (
-        <p>第 {first.from} 天超出 {moved} 分钟，第 {first.to} 天有 {days[first.to - 1].remaining} 分钟空余。</p>
-      ) : (
-        <p>各天合计超出 {moved + shortfall} 分钟，其他天的空余时间可调 {moved} 分钟。</p>
-      )}
+      <p>超时日共需调出 {moved + shortfall} 分钟，利用其他天的空余可调 {moved} 分钟。</p>
       {moves.length > 0 && (
         <>
           <ol aria-label="调配顺序" className={styles.moves}>
-            {moves.map(({ from, to, minutes }) => (
+            {moves.map(({ from, to, minutes, excess, capacity }) => (
               <li key={`${from}-${to}`}>
-                第 {from} 天
+                <span>第 {from} 天<small>待调 {excess} 分钟</small></span>
                 <span className={styles.arrow}>{minutes} 分钟</span>
                 <span className="sr-only">调至</span>
-                第 {to} 天
+                <span>第 {to} 天<small>可接收 {capacity} 分钟</small></span>
               </li>
             ))}
           </ol>
@@ -96,7 +89,7 @@ export default function RedistributionPreview({
       </div>
       {!canApply && (
         <p className={styles.warning}>
-          总可用时间不足，缺少的 {shortfall} 分钟无法安排。仅供预览，原输入不变。
+          总计划 {totals.planned} 分钟，超过可用的 {totals.available} 分钟。仅供预览，原输入不变。
         </p>
       )}
       <div className={styles.actions}>

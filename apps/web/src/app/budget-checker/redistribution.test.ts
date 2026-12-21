@@ -12,8 +12,8 @@ describe("study minute redistribution", () => {
   it("甲 splits an overrun across equally distant days, later day first", () => {
     const result = preview([50, 30], [60, 85], [45, 30]);
     expect(result?.moves).toEqual([
-      { from: 2, to: 3, minutes: 15 },
-      { from: 2, to: 1, minutes: 10 },
+      { from: 2, to: 3, minutes: 15, excess: 25, capacity: 15 },
+      { from: 2, to: 1, minutes: 10, excess: 10, capacity: 20 },
     ]);
     expect(result).toMatchObject({
       plan: [40, 60, 45], shortfall: 0, overBudgetDays: 0, canApply: true,
@@ -23,8 +23,8 @@ describe("study minute redistribution", () => {
   it("乙 spends shared capacity only once and blocks a partial plan", () => {
     const result = preview([40, 55], [50, 70], [60, 35]);
     expect(result?.moves).toEqual([
-      { from: 1, to: 3, minutes: 15 },
-      { from: 2, to: 3, minutes: 10 },
+      { from: 1, to: 3, minutes: 15, excess: 15, capacity: 25 },
+      { from: 2, to: 3, minutes: 10, excess: 20, capacity: 10 },
     ]);
     expect(result).toMatchObject({
       plan: [40, 60, 60], shortfall: 10, overBudgetDays: 1, canApply: false,
@@ -33,7 +33,7 @@ describe("study minute redistribution", () => {
 
   it("丙 reaches an earlier day across a full day", () => {
     const result = preview([60, 30], [40, 40], [50, 70]);
-    expect(result?.moves).toEqual([{ from: 3, to: 1, minutes: 20 }]);
+    expect(result?.moves).toEqual([{ from: 3, to: 1, minutes: 20, excess: 20, capacity: 30 }]);
     expect(result).toMatchObject({
       plan: [50, 40, 50], shortfall: 0, overBudgetDays: 0, canApply: true,
     });
@@ -49,10 +49,10 @@ describe("study minute redistribution", () => {
   });
 
   it("BUD-08 uses nearer capacity first, even when it is on an earlier day", () => {
-    expect(preview([60, 90], [50, 40], [60, 40])?.moves).toEqual([
+    expect(preview([60, 90], [50, 40], [60, 40])?.moves).toMatchObject([
       { from: 1, to: 2, minutes: 10 }, { from: 1, to: 3, minutes: 20 },
     ]);
-    expect(preview([10, 0], [0, 10], [0, 0], [10, 0])?.moves).toEqual([
+    expect(preview([10, 0], [0, 10], [0, 0], [10, 0])?.moves).toMatchObject([
       { from: 2, to: 1, minutes: 10 },
     ]);
   });
@@ -77,7 +77,7 @@ describe("study minute redistribution", () => {
       expect(previewRedistribution(checkStudyBudget([{ available: "60", planned: value }]))).toBeNull();
     }
     const full = Array.from({ length: 12 }, (): [number, number] => [0, 0]);
-    expect(preview([0, 1440], ...full, [1440, 0])?.moves).toEqual([
+    expect(preview([0, 1440], ...full, [1440, 0])?.moves).toMatchObject([
       { from: 1, to: 14, minutes: 1440 },
     ]);
   });
@@ -109,8 +109,11 @@ describe("study minute redistribution", () => {
       const total = replay.reduce((sum, minutes) => sum + minutes, 0);
       const gap = Math.max(0, total - available.reduce((sum, minutes) => sum + minutes, 0));
       const result = preview(a, b, c)!;
-      for (const { from, to, minutes } of result.moves) {
+      for (const { from, to, minutes, excess, capacity } of result.moves) {
         expect(Number.isInteger(minutes) && minutes > 0).toBe(true);
+        expect(excess).toBe(replay[from - 1] - available[from - 1]);
+        expect(capacity).toBe(available[to - 1] - replay[to - 1]);
+        expect(minutes).toBe(Math.min(excess, capacity));
         expect(replay[from - 1] - available[from - 1]).toBeGreaterThanOrEqual(minutes);
         expect(available[to - 1] - replay[to - 1]).toBeGreaterThanOrEqual(minutes);
         replay[from - 1] -= minutes;
