@@ -71,4 +71,57 @@ describe("study minute redistribution", () => {
       moves: [], shortfall: 0, canApply: false,
     });
   });
+
+  it("BUD-12 uses the original field checks and accepts a full day at either end of 14 days", () => {
+    for (const value of [" ", "-1", "1.5", "1441"]) {
+      expect(previewRedistribution(checkStudyBudget([{ available: "60", planned: value }]))).toBeNull();
+    }
+    const full = Array.from({ length: 12 }, (): [number, number] => [0, 0]);
+    expect(preview([0, 1440], ...full, [1440, 0])?.moves).toEqual([
+      { from: 1, to: 14, minutes: 1440 },
+    ]);
+  });
+
+  it("BUD-15 replays the same three transfers without mutating the initial budget", () => {
+    const budget = checkStudyBudget([
+      { available: "0", planned: "12" }, { available: "0", planned: "18" },
+      { available: "20", planned: "0" }, { available: "10", planned: "0" },
+    ]);
+    const original = structuredClone(budget);
+    const first = previewRedistribution(budget);
+    expect(first).toMatchObject({
+      moves: [
+        { from: 1, to: 3, minutes: 12 }, { from: 2, to: 3, minutes: 8 },
+        { from: 2, to: 4, minutes: 10 },
+      ],
+      plan: [0, 0, 20, 10], overBudgetDays: 0, shortfall: 0, canApply: true,
+    });
+    expect(previewRedistribution(budget)).toEqual(first);
+    expect(budget).toEqual(original);
+  });
+
+  it("conserves minutes and reaches the total-capacity bound for 125 three-day budgets", () => {
+    const options: [number, number][] = [[0, 0], [1, 3], [2, 3], [3, 2], [3, 0]];
+    for (const a of options) for (const b of options) for (const c of options) {
+      const pairs = [a, b, c];
+      const available = pairs.map(([value]) => value);
+      const replay = pairs.map(([, value]) => value);
+      const total = replay.reduce((sum, minutes) => sum + minutes, 0);
+      const gap = Math.max(0, total - available.reduce((sum, minutes) => sum + minutes, 0));
+      const result = preview(a, b, c)!;
+      for (const { from, to, minutes } of result.moves) {
+        expect(Number.isInteger(minutes) && minutes > 0).toBe(true);
+        expect(replay[from - 1] - available[from - 1]).toBeGreaterThanOrEqual(minutes);
+        expect(available[to - 1] - replay[to - 1]).toBeGreaterThanOrEqual(minutes);
+        replay[from - 1] -= minutes;
+        replay[to - 1] += minutes;
+      }
+      expect(result.plan).toEqual(replay);
+      expect(result.plan.reduce((sum, minutes) => sum + minutes, 0)).toBe(total);
+      expect(result.balance).toEqual(available.map((value, i) => value - replay[i]));
+      expect(result.shortfall).toBe(gap);
+      expect(result.overBudgetDays).toBe(replay.filter((value, i) => value > available[i]).length);
+      expect(result.canApply).toBe(gap === 0 && pairs.some(([limit, plan]) => plan > limit));
+    }
+  });
 });
