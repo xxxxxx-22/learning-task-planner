@@ -10,6 +10,10 @@ function readMinutes(input: string): number | null {
   return minutes <= MAX_DAILY_MINUTES ? minutes : null;
 }
 
+export function remainingMinutes(available: number, planned: number) {
+  return available - planned;
+}
+
 export function checkStudyBudget(inputs: BudgetInput[]) {
   if (inputs.length < 1 || inputs.length > MAX_STUDY_DAYS) {
     throw new RangeError(`Study budget must contain 1 to ${MAX_STUDY_DAYS} days.`);
@@ -28,7 +32,7 @@ export function checkStudyBudget(inputs: BudgetInput[]) {
       return { available, planned, remaining: null };
     }
 
-    const remaining = available - planned;
+    const remaining = remainingMinutes(available, planned);
     availableTotal += available;
     plannedTotal += planned;
     if (remaining < 0) overBudgetDays += 1;
