@@ -6,6 +6,8 @@ import { planningRequest as api, PlanningError, explainConflict, taskChanges } f
 import type { StudyDraft, StudyTask, Assessment, PlanState, Proposal, Resource, Topic } from "@/lib/api/negotiated-plans";
 import { conciseChanges, sameTaskPlan } from "./change-summary";
 import FocusedEditor from "./focused-editor";
+import TaskBudgetPanel from "./task-budget-panel";
+import { ordered } from "./task-budget";
 import DraftReview from "./draft-review";
 import {TopicProvider} from "./topic-context";
 import Intake from "./intake";
@@ -89,6 +91,7 @@ function PlanningPageContent() {
     change({ ...draft, tasks: draft.tasks.map((t, i) => i === index ? { ...t, ...patch } : t) });
   }
   const locked = Boolean(busy);
+  const isActivePlan = !!view?.active && JSON.stringify(draft) === JSON.stringify(view.active);
   const ready = Boolean(course && view);
   const changes = taskChanges(view?.active || null, pending?.plan || { ...draft, daily_hours: hours.split(/[,，\s]+/).filter(Boolean).map(Number) });
   const canDecide = pending?.status === "proposed" && pending.base_version === view?.version;
@@ -133,7 +136,16 @@ function PlanningPageContent() {
     }); }} />}
     {!guided && ready && <nav aria-label="计划工作区" className={styles.actions}>{([['plan','计划'],['learning','学习记录'],['history','历史']] as const).map(([key,label])=><button key={key} disabled={advanced} aria-pressed={tab===key} className={tab===key?undefined:styles.secondary} onClick={()=>{setTab(key);setAdvanced(false);}}>{label}</button>)}</nav>}
     {!guided && ready && !advanced && tab==="plan" && <>
-      <DraftReview plan={draft} resources={resources} busy={locked} isActive={!!view?.active && JSON.stringify(draft)===JSON.stringify(view.active)} canConfirm={!!assessment?.eligible_for_confirmation && (!pending || canDecide)} confirmLabel={pending?"确认并开始学习":"准备确认"} onEdit={()=>setAdvanced(true)} onConfirm={()=>{if(pending)void decide(true);else void submit();}} onAdjust={async text=>{await action("生成建议",async()=>{
+      {draft.tasks.length > 0 && !pending && (
+        <div style={{maxWidth:880,margin:"0 auto"}}>
+          <TaskBudgetPanel draft={draft} active={isActivePlan} busy={locked} onChange={next => {
+            setPreviousDraft(draft);
+            change(next);
+            setNotice("草稿已更新，请重新检查后确认。生效计划未改变。");
+          }} />
+        </div>
+      )}
+      <DraftReview plan={draft} resources={resources} busy={locked} isActive={isActivePlan} canConfirm={ordered(draft.tasks) && !!assessment?.eligible_for_confirmation && (!pending || canDecide)} confirmLabel={pending?"确认并开始学习":"准备确认"} onEdit={()=>setAdvanced(true)} onConfirm={()=>{if(pending)void decide(true);else void submit();}} onAdjust={async text=>{await action("生成建议",async()=>{
         const current=payload();if((current.clarifications||[]).length>=20)throw new Error("协商记录已满，请进入其他操作整理记录。");
         const input={...current,reason:"用户调整要求："+text.slice(0,800),clarifications:[...(current.clarifications||[]),{question:"哪里不合适？",answer:text.slice(0,1000)}]};
         const result=await api<{draft:StudyDraft|null;explanation:string}>(`/negotiated-plans/${course}/suggest`,"POST",input);
