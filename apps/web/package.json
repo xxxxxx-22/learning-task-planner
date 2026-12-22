@@ -18,7 +18,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "check:planning": "node node_modules/vitest/vitest.mjs run src/app/planning/change-summary.test.ts src/app/planning/intake.test.tsx src/lib/api/negotiated-plans.test.ts src/app/budget-checker && node node_modules/typescript/bin/tsc --noEmit"
+    "check:planning": "node node_modules/vitest/vitest.mjs run src/app/planning src/lib/api/negotiated-plans.test.ts src/app/budget-checker && node node_modules/typescript/bin/tsc --noEmit"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.13.23",
