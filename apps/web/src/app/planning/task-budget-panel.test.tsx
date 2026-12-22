@@ -26,7 +26,7 @@ it("保留和预览不写草稿，采纳和撤销返回完整任务", () => {
   click("应用到草稿");
   const applied = onChange.mock.calls[0][0];
   expect(applied.tasks.map((t: {day:number}) => t.day)).toEqual([1,1,2,2]);
-  rerender(panel(applied));
+  rerender(<TaskBudgetPanel active draft={applied} busy={false} onChange={onChange}/>);
   click("撤销本次调整");
   expect(onChange).toHaveBeenLastCalledWith(draft);
   expect(draft.tasks[2].day).toBe(1);

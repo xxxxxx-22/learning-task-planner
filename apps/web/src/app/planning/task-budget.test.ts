@@ -39,3 +39,23 @@ describe("Issue #18 · 独立手算", () => {
     expect(suggestTasks([0.3],[task("A",1,6),task("B",1,12)])).toMatchObject({before:[18],moves:[],reason:"每天都在预算内"});
   });
 });
+it("等距优先往后，选择可消除超时的最短任务", () => {
+  const r = suggestTasks([1,1,1],[task("A",2,35),task("B",2,25),task("C",2,20)]);
+  expect(r).toMatchObject({after:[0,60,20],moves:[{id:"C",from:2,to:3,minutes:20}]});
+});
+
+it("部分调配失败时不泄漏中间结果", () => {
+  const tasks = [task("A",1,55,undefined,true),task("B",1,30),task("C",1,20),task("D",2,30),task("E",3,45)];
+  expect(suggestTasks([1,1,1],tasks)).toMatchObject({tasks,after:[105,30,45],canApply:false,moves:[]});
+});
+
+it("同一天不得让后继先于前置任务", () => {
+  const r = suggestTasks([1],[task("B",1,30,"A"),task("A",1,30)]);
+  expect(r.canApply).toBe(false);
+  expect(r.reason).toMatch(/依赖/);
+});
+
+it("可前移并排在已有前置任务之后", () => {
+  const r = suggestTasks([1,1],[task("A",1,30),task("B",2,30,"A"),task("C",2,60,"B")]);
+  expect(r.tasks.map(t => [t.id,t.day])).toEqual([["A",1],["B",1],["C",2]]);
+});

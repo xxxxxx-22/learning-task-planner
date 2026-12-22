@@ -7,12 +7,15 @@ import styles from "./planning.module.css";
 type Props = {
   draft: StudyDraft;
   busy: boolean;
+  active?: boolean;
   onChange: (next: StudyDraft) => void;
 };
 
-export default function TaskBudgetPanel({ draft, busy, onChange }: Props) {
+export default function TaskBudgetPanel({ draft, active, busy, onChange }: Props) {
   const [kept, setKept] = useState<StudyDraft>();
   const [undo, setUndo] = useState<{ before: StudyDraft; applied: StudyDraft }>();
+  // A corrected draft can exactly match v1. Keep its undo action available.
+  if (active && undo?.applied !== draft) return null;
   const result = suggestTasks(draft.daily_hours, draft.tasks);
   const preview = result.canApply && kept !== draft;
   return (
@@ -31,6 +34,9 @@ export default function TaskBudgetPanel({ draft, busy, onChange }: Props) {
           })}</tbody>
         </table>
       </div>
+      {result.before.length > 0 && (
+        <p className={styles.muted}>总差额（可用 − 计划） {result.available.reduce((total, n, i) => total + n - result.before[i], 0)} 分钟</p>
+      )}
       {preview && result.moves.map(move => {
         const day = result.tasks.filter(t => t.day === move.to);
         const index = day.findIndex(t => t.id === move.id);
