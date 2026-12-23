@@ -4,26 +4,18 @@
 
 上游为 [OpenTutor](https://github.com/zijinz456/OpenTutor)，基线提交为 `3afba67fb809e85559d904ee4e901869d60f5eb9`。复用课程、用户和运行框架，课程项目实现协商规划、官方资源关联、错答补练、周期检查和版本确认。保留上游 MIT 许可证。
 
-## 工具链与流程
+## 课程交付导航
 
-| 环节 | 工具与产出 |
-| --- | --- |
-| 需求与任务 | GitHub Issues 记录验收标准，README 和 [AI 协作契约](prompt_contract.md)保存规则 |
-| 原型与开发 | VS Code、Git、Codex，使用本机 Python/FastAPI、Next.js 和 SQLite |
-| 版本与协作 | GitHub 特性分支和 PR，按需求拆分 Conventional Commits |
-| 测试与流水线 | Vitest、TypeScript、GitHub Actions，独立隔离浏览器验收补充关键业务路径 |
+**任务一 · 工作流（40%）**　[七阶段与总结](docs/AI工作流设计.md) · [工具及自动化](docs/工具链配置.md) · [AI 协作契约](prompt_contract.md)
 
-![从需求契约到验收的工作流](docs/workflow.svg)
+**任务二 · 已有项目实践（60%）**　先读 [安装与使用](docs/course/08-安装部署与使用说明.md)。独立页按分钟试算，规划页按依赖移动完整任务，正式确认前保留当前版本。
 
-五阶段的 AI 职责、负责人审核点和通用需求契约模板见 [任务 1 工作流设计](docs/AI工作流设计.md)。
+[01-需求规格说明书](docs/course/01-需求规格说明书.md) · [02-软件设计文档](docs/course/02-软件设计文档.md) · [03-系统架构图](docs/course/03-系统架构图.svg) · [04-测试用例](docs/course/04-测试用例.md) · [05-测试报告](docs/course/05-测试报告.md) · [06-AI协作与关键交互记录](docs/course/06-AI协作与关键交互记录.md) · [07-代码审查及缺陷跟踪](docs/course/07-代码审查及缺陷跟踪.md) · [08-安装部署与使用说明](docs/course/08-安装部署与使用说明.md) · [09-项目实践总结与个人反思](docs/course/09-项目实践总结与个人反思.md)
 
-工具链配置和验收见 [任务 2 工具链](docs/工具链配置.md)。VS Code 的「规划模块：单测与类型检查」和 GitHub Actions 都执行同一条命令。首次安装和本地执行如下：
+[第一轮 PR](https://github.com/xxxxxx-22/learning-task-planner/pull/14) · [第二轮 PR](https://github.com/xxxxxx-22/learning-task-planner/pull/17) · [第三轮 PR](https://github.com/xxxxxx-22/learning-task-planner/pull/19) · [交付收尾](https://github.com/xxxxxx-22/learning-task-planner/issues/21)
 
-```sh
-cd apps/web
-npm ci --no-audit --no-fund
-npm run check:planning
-```
+上游资料见 [原 README](README.upstream.md) 和 [许可证](LICENSE)。课程规格与测试记录以本页导航为准。
+
 
 ## 主规划流程的需求契约
 
@@ -34,7 +26,7 @@ npm run check:planning
 | PL-03 版本保护 | 另一项调整已从 v1 生效为 v2 | 接受基于 v1 的旧建议 | 系统报告冲突，当前计划保持 v2 |
 | PL-04 函数扩展 | 已启用函数，题目引用对应官方资源 | 打开函数练习并作答 | 展示原答与评分依据。未知或禁用主题由服务端拒绝 |
 
-## 任务 3 · 学习时间预算检查器
+## 第一、二轮 · 学习时间预算检查器
 
 ### 为什么要单独试算
 
@@ -71,21 +63,3 @@ npm run check:planning
 | 无接收日或无需调配 BUD-10～11 | 仅有 60/75，或每天都在预算内 | 查看结果 | 前者可调 0、缺 15，后者无需调配。都没有可应用的建议 |
 | 输入与时效 BUD-12、14 | 已预览或应用 | 修改输入或增减天数 | 旧建议与撤销失效。输入无效时暂停计算，修正后按当前输入重算 |
 | 用户决定 BUD-13 | 示例为 60/90、90/60 | 先保留，重新查看后应用，再撤销 | 保留时输入不变。应用后计划为 60、90，撤销恢复 90、60。刷新恢复初始示例 |
-
-### 运行检查器
-
-从仓库进入 `apps/web`。首次打开干净副本时先运行上面的 `npm ci`。以下命令在本机启动前端：
-
-```sh
-npm run dev -- --hostname 127.0.0.1 --port 3017
-```
-
-打开 [学习时间预算检查器](http://127.0.0.1:3017/budget-checker)。先核对第 1 天超出 30 分钟，点击「应用到试算」，两天都刚好用完，总投入仍为 150 分钟。点击「撤销本次调整」，再把第 1 天的计划改成 110。此时只能调出 30，仍缺 20 分钟，部分方案仅供预览。
-
-运行 `npm run check:planning` 可一起检查预算逻辑、表单交互和原有规划用例，并执行 TypeScript 类型检查。
-
-### 需求与交付记录
-
-[统一检查入口 #13](https://github.com/xxxxxx-22/learning-task-planner/issues/13) · [预算检查器验收 #15](https://github.com/xxxxxx-22/learning-task-planner/issues/15) · [特性分支 PR #14](https://github.com/xxxxxx-22/learning-task-planner/pull/14) · [提交历史](https://github.com/xxxxxx-22/learning-task-planner/pull/14/commits) · [自动化检查](https://github.com/xxxxxx-22/learning-task-planner/pull/14/checks)
-
-**当前，`/budget-checker` 在浏览器内独立计算，可与 `/planning` 双向跳转。后续计划将试算结果带入主规划草稿，由后端重新校验，用户确认后再保存到正式计划。**
