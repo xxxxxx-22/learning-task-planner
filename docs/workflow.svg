@@ -1,43 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="374" viewBox="0 0 1320 374" role="img" aria-labelledby="title description">
-<title id="title">AI 原生软件工程工作流</title>
-<desc id="description">五阶段依次经历需求、原型、实现、版本控制和测试。每阶段标明人和 AI 的分工。CI 和人审均通过后合并，失败返回修复，试用反馈回到需求。</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#40677a"/></marker></defs>
-<rect width="1320" height="374" rx="20" fill="#f3f7f8"/>
-<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173547">
-<text x="30" y="48" font-size="28" font-weight="700" text-anchor="start">AI 原生软件工程工作流</text>
-<rect x="30" y="74" width="232" height="112" rx="11" fill="#fff" stroke="#92adb8"/>
-<text x="44" y="103" font-size="19" font-weight="700" text-anchor="start">需求分析与契约化</text>
-<text x="44" y="135" font-size="15" font-weight="400" text-anchor="start">AI · 整理需求与验收条件</text>
-<text x="44" y="161" font-size="15" font-weight="400" text-anchor="start">人 · 确认范围与通过标准</text>
-<path d="M264 130 h21" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="287" y="74" width="232" height="112" rx="11" fill="#fff" stroke="#92adb8"/>
-<text x="301" y="103" font-size="19" font-weight="700" text-anchor="start">原型与设计</text>
-<text x="301" y="135" font-size="15" font-weight="400" text-anchor="start">AI · 生成可试用原型</text>
-<text x="301" y="161" font-size="15" font-weight="400" text-anchor="start">人 · 走查并选定方案</text>
-<path d="M521 130 h21" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="544" y="74" width="232" height="112" rx="11" fill="#fff" stroke="#92adb8"/>
-<text x="558" y="103" font-size="19" font-weight="700" text-anchor="start">实现与本地验证</text>
-<text x="558" y="135" font-size="15" font-weight="400" text-anchor="start">AI · 在 VS Code 中辅助实现</text>
-<text x="558" y="161" font-size="15" font-weight="400" text-anchor="start">人 · 审查差异并运行测试</text>
-<path d="M778 130 h21" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="801" y="74" width="232" height="112" rx="11" fill="#fff" stroke="#92adb8"/>
-<text x="815" y="103" font-size="19" font-weight="700" text-anchor="start">版本控制与协作</text>
-<text x="815" y="135" font-size="15" font-weight="400" text-anchor="start">AI · 建议拆分提交并起草 PR</text>
-<text x="815" y="161" font-size="15" font-weight="400" text-anchor="start">人 · 核对分支、需求与差异</text>
-<path d="M1035 130 h21" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="1058" y="74" width="232" height="112" rx="11" fill="#fff" stroke="#92adb8"/>
-<text x="1072" y="103" font-size="19" font-weight="700" text-anchor="start">测试与质量保障</text>
-<text x="1072" y="135" font-size="15" font-weight="400" text-anchor="start">AI · 辅助编写单测与排查失败</text>
-<text x="1072" y="161" font-size="15" font-weight="400" text-anchor="start">人 · 核对 CI 结果与验收</text>
-<path d="M1174 187 V212" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M1058 234 H660 V187" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M1174 255 V277" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M1174 321 V344 H146 V187" fill="none" stroke="#40677a" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="1058" y="213" width="232" height="42" rx="11" fill="#e0ecf0" stroke="#92adb8"/>
-<rect x="1058" y="278" width="232" height="42" rx="11" fill="#e1eee4" stroke="#92adb8"/>
-<text x="1174" y="240" font-size="17" font-weight="700" text-anchor="middle">CI 与人审均通过？</text>
-<text x="835" y="222" font-size="15" font-weight="400" text-anchor="middle">否 · 回原分支修复并重跑</text>
-<text x="1196" y="271" font-size="14" font-weight="600" text-anchor="start">是</text>
-<text x="1174" y="305" font-size="17" font-weight="700" text-anchor="middle">合并主分支，再跑 CI</text>
-<text x="660" y="365" font-size="15" font-weight="400" text-anchor="middle">试用反馈或需求变化，回到需求契约</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="690" viewBox="0 0 840 690"><title>七阶段工作流 · 学习计划调配</title><rect width="100%" height="100%" rx="16" fill="#102537"/><g font-family="Microsoft YaHei, sans-serif" fill="#fff"><text x="36" y="46" font-size="24">七阶段工作流 · 学习计划调配</text><g transform="translate(30 68)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">需求分析</text><text x="215" y="38" font-size="16">Issues　明确验收标准 → 本人确认边界</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
+<g transform="translate(30 154)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">软件设计</text><text x="215" y="38" font-size="16">原型与架构图　走查预览、撤销和确认</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
+<g transform="translate(30 240)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">编码实现</text><text x="215" y="38" font-size="16">VS Code + Codex　分支实现，人工核对差异</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
+<g transform="translate(30 326)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">版本管理</text><text x="215" y="38" font-size="16">Git → GitHub PR　按变更目的小步提交</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
+<g transform="translate(30 412)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">软件测试</text><text x="215" y="38" font-size="16">Vitest + 页面走查　对照手算预期</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
+<g transform="translate(30 498)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">质量保障</text><text x="215" y="38" font-size="16">Actions + 人工审查　失败回原分支修复</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
+<g transform="translate(30 584)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">软件交付</text><text x="215" y="38" font-size="16">main 复验 → 本地部署　反馈回到需求</text></g></g></svg>
