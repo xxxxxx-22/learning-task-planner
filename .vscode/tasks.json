@@ -3,9 +3,11 @@
   "tasks": [
     {
       "label": "规划模块：单测与类型检查",
-      "type": "npm",
-      "script": "check:planning",
-      "path": "apps/web",
+      "type": "shell",
+      "command": "npm",
+      "windows": { "command": "npm.cmd" },
+      "args": ["run", "check:planning"],
+      "options": { "cwd": "${workspaceFolder}/apps/web" },
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": ["$tsc"],
       "presentation": { "reveal": "always", "panel": "dedicated" }
