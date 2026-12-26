@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>学习时间预算检查器 · 调配交互原型</title>
+<style>
+:root{--bg:#131514;--panel:#1b1e1c;--rule:#343a36;--muted:#a9b5ad;--ink:#f3f5ef;--green:#acd8b9;--open:#ffa391;--soft:#27392d;--gold:#ffce85}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3vw,34px);line-height:1.28;letter-spacing:-.03em}h2{font-size:20px;line-height:1.4}strong{font-weight:650}
+button{color:inherit;font:inherit;font-weight:600;cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:9px;padding:9px 16px;min-height:42px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+button:hover:enabled{background:#353d37;border-color:#53675b}
+button:disabled{background:#303431;color:#a6aea7;cursor:not-allowed}
+[hidden]{display:none!important}
+small,.sub,.hint{color:var(--muted);font-size:13px}
+svg{display:block;flex-shrink:0}
+.wrap{width:min(1112px,92%);margin:0 auto}
+.top{border-bottom:1px solid var(--rule);background:#191c1a}
+.top .wrap,.line,.actions,.segments,.scenarios,.pair,.brand,.legend,.status{display:flex;align-items:center}
+.line,.top .wrap,.pair{justify-content:space-between;gap:12px}
+.top .wrap{padding:14px 0}
+.brand{font-size:15px;gap:10px;font-weight:650}.brand svg{color:var(--green)}
+.brand small{border-left:1px solid #48514b;padding-left:13px;font-weight:400}
+.segments{padding:4px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;gap:4px}
+.segments button{font-size:14px;min-height:35px;padding:6px 18px;border:0;color:var(--muted)}
+.segments button[aria-pressed=true],.primary{background:var(--green);color:#132619;border-color:transparent}
+.segments button[aria-pressed=true]:hover,.primary:hover:enabled{color:#132619;background:#c4e7cd}
+.intro{margin:28px 0 20px}
+.intro p{color:var(--muted);margin:8px 0 0}
+.scenarios{gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.scenarios button{padding:7px 13px;font-size:14px;min-height:37px;font-weight:500}
+.scenarios button[aria-pressed=true]{color:var(--green);border-color:#688f72;background:#223328;font-weight:650}
+.scenarios>span{padding-right:7px}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:start}
+.panel,dialog{min-width:0;background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:24px 26px;color:var(--ink)}
+.panel.ready{background:#1b231e;border-color:#394f40}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 16px}
+.metrics>div+div{padding-left:22px;border-left:1px solid var(--rule)}
+.metrics span{display:block;color:var(--muted);font-size:13px}.metrics b{font-size:27px;font-weight:600;line-height:1.25}
+.day{border-top:1px solid var(--rule);padding:16px 0 15px}
+.day .pair{justify-content:start;flex-wrap:wrap;gap:5px 16px}
+.day b{font-weight:650}.datum{color:#cfdbd1;font-size:14px}
+.bad{color:var(--open)}.good{color:var(--green)}.warn{color:var(--gold)}.num{white-space:nowrap}
+.day .delta{margin-left:auto;font-size:14px}
+.bar{margin-top:11px;width:100%;height:10px;background:#282c29;display:flex;border-radius:4px;position:relative}
+.bar span:first-child{border-radius:4px 0 0 4px;background:#91c7a2}
+.bar .extra{background:repeating-linear-gradient(120deg,#ff9f87 0px,#ff9f87 3px,#c87864 3px,#c87864 6px);border-radius:0 4px 4px 0}
+.bar .free{background:#45584a;border-radius:0 4px 4px 0}
+.bar i{position:absolute;height:18px;border-left:2px solid #f6f7ef;top:-4px}
+.legend{gap:8px 16px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin:9px 0 2px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.dot{width:9px;height:9px;border-radius:2px;background:#91c7a2}
+.dot.free{background:#45584a}.dot.over{background:var(--open)}.dot.limit{border-left:2px solid #f6f7ef;height:12px;border-radius:0;width:2px;background:none}
+.status{gap:7px;font-size:13px;font-weight:600}
+.status:before{content:'';width:7px;height:7px;background:currentColor;border-radius:50%}
+.reason{margin:12px 0;color:#d4dfd6;font-size:14px}
+.moves{padding:13px 15px;background:#24382c;border:1px solid #375340;border-radius:12px}
+.partial .moves{background:#332d22;border-color:#58492f}
+.move{display:flex;align-items:center;gap:14px;justify-content:center;line-height:1.2}
+.move+.move{margin-top:13px;border-top:1px solid #465447;padding-top:12px}
+.move>b{font-weight:600}.path{min-width:110px;text-align:center;color:var(--green);font-size:14px;font-weight:650}.partial .path{color:var(--gold)}
+.path svg{width:100%;height:11px;margin:2px auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:8px 0}
+th{font-size:13px;font-weight:400;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:500;color:var(--ink);font-size:14px}
+.sumline{margin:10px 0 16px;font-size:14px}
+.actions{gap:10px;flex-wrap:wrap}
+.actions button{flex:1}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.actions button.reopen{flex:unset}
+.explain{padding:18px 0 0;border-top:1px solid var(--rule);color:#d5dbd6;margin:18px 0 20px}
+.foot{border-top:1px solid var(--rule);margin-top:22px;padding:15px 0 22px;display:flex;align-items:baseline;gap:6px 20px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.foot b{color:#d9e8dc}
+dialog{width:min(540px,94%);max-height:92dvh;background:#1e2621;overflow:auto;box-shadow:0 20px 80px #0009}
+dialog::backdrop{background:#060907bc;backdrop-filter:blur(4px)}
+.dismiss{border:0;padding:4px;min-height:30px;color:var(--muted);display:grid;place-items:center}
+.headright{display:flex;align-items:center;gap:10px}
+.successmark{display:flex;align-items:center;gap:10px;color:var(--green)}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.wrap{max-width:620px}.top .wrap{flex-wrap:wrap}.panel{padding:20px}.intro{margin-top:22px}.scenarios{gap:7px}.scenarios>span{display:none}.brand small{display:none}}
+@media(max-width:590px){.segments{width:100%}.segments button{flex:1;padding:7px 4px}.top .wrap{gap:10px;padding-block:12px}.brand small{display:inline}.scenarios button{padding:7px 10px;font-size:13px}.grid{gap:14px}.intro p{font-size:14px}.panel,dialog{padding:17px 15px}.metrics>div+div{padding-left:12px}.metrics b{font-size:23px}.day{padding-block:12px}.day .pair{gap:4px 10px}.datum,.day .delta{font-size:13px}.legend{gap:8px 12px}.move{gap:10px}.path{min-width:80px}.actions button{min-width:105px;padding:9px 8px}h2{font-size:18px}.line{gap:5px}.sumline{display:flex;flex-wrap:wrap;gap:4px 10px}.headright{gap:6px}.foot{margin-top:16px}.metrics{margin:15px 0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M6 9h12l-3.5-3.5M18 15H6l3.5 3.5"/></svg>
+      调配交互原型 <small>模拟数据 · 仅在本页试用</small>
+    </div>
+    <div class="segments" role="group" aria-label="切换交互方案">
+      <button data-mode="A" aria-pressed="true">A　直接展示</button>
+      <button data-mode="B" aria-pressed="false">B　点击查看</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>学习时间预算检查器</h1>
+    <p>调整每天的学习时长，保持总投入不变。</p>
+  </div>
+  <div class="scenarios" role="group" aria-label="选择试算示例"><span class="sub">切换示例</span></div>
+  <div class="grid">
+    <section class="panel" id="current" aria-label="每日安排"></section>
+    <section class="panel ready" id="suggest" aria-label="调配建议"></section>
+  </div>
+  <footer class="foot">
+    <span id="tip"></span>
+    <span>切换方案或示例会重置试算。不会更改正式学习计划。</span>
+  </footer>
+  <div id="announce" class="sr" role="status"></div>
+</main>
+<dialog id="compare" aria-labelledby="modalHeading"></dialog>
+<script>
+'use strict';
+// 固定样例用于选择交互，未接入产品计算逻辑。
+const cases = [
+ {label:'向后调配',capacity:[60,90],start:[90,60],preview:[60,90],moves:[[1,2,30]],message:'第 1 天超出 30 分钟，第 2 天刚好有 30 分钟空余。',total:150,budget:150,amount:30,gap:0},
+ {label:'提前学习',capacity:[90,60],start:[60,90],preview:[90,60],moves:[[2,1,30]],message:'第 2 天超出 30 分钟，可以提前到有空余的第 1 天。',total:150,budget:150,amount:30,gap:0},
+ {label:'分给两天',capacity:[60,50,60],start:[90,40,40],preview:[60,50,60],moves:[[1,2,10],[1,3,20]],message:'第 1 天超出 30 分钟。第 2 天可接收 10 分钟，余下 20 分钟调至第 3 天。',total:170,budget:170,amount:30,gap:0},
+ {label:'时间不足',capacity:[60,90],start:[110,60],preview:[80,90],moves:[[1,2,30]],message:'第 1 天超出 50 分钟，第 2 天只能接收 30 分钟。两天合计可用 150 分钟，计划投入 170 分钟。',total:170,budget:150,amount:30,gap:20}
+];
+const $ = selector=>document.querySelector(selector);
+const dialog=$('#compare');
+let mode='A', sample=0, stage='initial';
+const rightArrow='<svg aria-hidden="true" viewBox="0 0 104 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h101m-5-5 5 5-5 5"/></svg>';
+const closeIcon='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+const checkIcon='<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>';
+const amt=n=>n>0?'剩余 '+n:n<0?'超出 '+(-n):'刚好用完';
+const color=n=>n>0?'good':n<0?'bad':'';
+const action=(name,label,style='',disabled=false)=>'<button type="button" data-action="'+name+'" class="'+style+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+function daily(c,applied){
+ const used=applied?c.preview:c.start;
+ const max=Math.max(...c.capacity,...c.start);
+ const scale=n=>(n/max*98).toFixed(2)+'%';
+ const items=used.map((p,i)=>{
+   const b=c.capacity[i],left=b-p;
+   return '<div class="day"><div class="pair"><b>第 '+(i+1)+' 天</b><span class="datum">可用 '+b+'　计划 <strong>'+p+'</strong></span><strong class="delta '+color(left)+'">'+amt(left)+'</strong></div>'+
+   '<div class="bar" aria-hidden="true"><span style="width:'+scale(Math.min(b,p))+'"></span><span class="'+(p>b?'extra':'free')+'" style="width:'+scale(Math.abs(b-p))+'"></span><i style="left:'+scale(b)+'"></i></div></div>';
+ }).join('');
+ return '<div class="line"><h2>'+(applied?'应用后的安排':'原安排')+'</h2><small>单位为分钟</small></div>'+
+ '<div class="metrics"><div><span>总可用</span><b>'+c.budget+'</b></div><div><span>总计划投入</span><b>'+c.total+'</b></div><div><span>超时天数</span><b class="'+(applied?'good':'bad')+'">'+(applied?0:1)+'</b></div></div>'+items+
+ '<div class="legend" aria-hidden="true"><span><i class="dot"></i>已安排</span><span><i class="dot free"></i>空余</span><span><i class="dot over"></i>超时</span><span><i class="dot limit"></i>可用上限</span></div>';
+}
+function preview(c,modal=false){
+ let partial=c.gap>0;
+ let lines=c.moves.map(([from,to,n])=>'<div class="move"><b>第 '+from+' 天</b><div class="path">'+n+' 分钟'+rightArrow+'</div><b>第 '+to+' 天</b></div>').join('');
+ let rows=c.preview.map((v,i)=>'<tr><th scope="row">第 '+(i+1)+' 天</th><td>'+c.start[i]+'</td><td class="good"><strong>'+v+'</strong></td><td class="'+color(c.capacity[i]-v)+'">'+amt(c.capacity[i]-v)+'</td></tr>').join('');
+ return '<div class="'+(partial?'partial':'complete')+'"><div class="line"><h2 id="'+(modal?'modalHeading':'previewHeading')+'">'+(partial?'部分方案':'调配建议')+'</h2>'+
+ '<div class="headright"><span class="status '+(partial?'warn':'good')+'">'+(partial?'还缺 '+c.gap+' 分钟':'可解决全部超时')+'</span>'+(modal?action('keep',closeIcon+'<span class="sr">关闭并保留原方案</span>','dismiss'):'')+'</div></div>'+
+ '<p class="reason">'+c.message+'</p><div class="moves">'+lines+'</div>'+
+ '<table aria-label="原计划与建议的逐日比较，单位为分钟"><thead><tr><th>日期</th><th>原计划</th><th>建议</th><th>调配后</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<div class="line sumline"><span>总投入仍为 <strong>'+c.total+' 分钟</strong></span><span>超时天数 <strong class="'+(partial?'bad':'good')+'">1 → '+(partial?1:0)+'</strong></span></div>'+
+   (partial?'<p class="warn" style="font-size:14px;margin-bottom:12px">调配 30 分钟后，第 1 天仍超出 20 分钟，无法应用。</p>':'')+
+ '<div class="actions">'+action('keep','保留原方案')+action('apply',partial?'无法应用':'应用到试算','primary',partial)+'</div>'+
+ '<p class="note">'+(partial?'仅供预览，原安排保持不变。':'仅调整本页的学习分钟数。应用后可撤销。')+'</p></div>';
+}
+function render(){
+ const c=cases[sample],applied=stage==='applied',kept=stage==='kept';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ document.querySelectorAll('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sample===sample)));
+ $('#current').innerHTML=daily(c,applied);
+ $('#tip').innerHTML=mode==='A'?'<b>A　直接展示</b>　原安排和建议在同一页。':'<b>B　点击查看</b>　先看预算结果，再打开对比窗口。';
+ if(applied){
+   $('#suggest').innerHTML='<div class="successmark">'+checkIcon+'<h2>已应用到本页试算</h2></div><p class="explain">已调配 '+c.amount+' 分钟，每天都在预算内。总计划投入仍为 '+c.total+' 分钟。</p>'+action('undo','撤销本次调整','primary')+'<p class="note">撤销后恢复本次调整前的安排。正式计划保持不变。</p>';
+ }else if(kept||mode==='B'){
+   $('#suggest').innerHTML='<div class="line"><h2>'+(kept?'已保留原方案':'预算结果')+'</h2><span class="status bad">1 天超时</span></div>'+
+   '<p class="explain">'+(c.gap?'可调配 30 分钟，但总时间还缺 20 分钟。可以查看部分方案。':'可调配 '+c.amount+' 分钟，在不减少学习量的情况下解决超时。')+'</p>'+
+   action('open',kept?'重新查看建议':c.gap?'预览部分方案':'查看调配建议','primary')+'<p class="note">查看建议不会修改当前安排。</p>';
+ }else $('#suggest').innerHTML=preview(c);
+}
+function notify(text){$('#announce').textContent=text}
+$('.scenarios').insertAdjacentHTML('beforeend',cases.map((c,i)=>'<button data-sample="'+i+'">'+c.label+'</button>').join(''));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b||b.disabled)return;
+ if(b.hasAttribute('data-mode')||b.hasAttribute('data-sample')){
+    mode=b.dataset.mode||mode;sample=Number(b.dataset.sample??sample);
+    stage='initial';render();notify('已切换到方案 '+mode+'，示例为'+cases[sample].label);return;
+ }
+ const op=b.dataset.action;
+ if(op==='open'&&mode==='B'){
+   dialog.innerHTML=preview(cases[sample],true);dialog.showModal();dialog.querySelector('.actions button').focus();return;
+ }
+ if(op==='apply'&&cases[sample].gap)return;
+ if(dialog.open)dialog.close();
+ dialog.replaceChildren();
+ if(op==='apply'){stage='applied';notify('已应用，超时天数为 0 天')}
+ else if(op==='keep'){stage='kept';notify('原安排保持不变')}
+ else{stage='initial';notify(op==='undo'?'已撤销调整':'建议已展开')}
+ render();
+ const focus=$('#suggest button:not(:disabled)');if(focus)focus.focus({preventScroll:true});
+});
+dialog.addEventListener('cancel',()=>{notify('原安排保持不变')});
+render();
+</script>
+</body>
+</html>
