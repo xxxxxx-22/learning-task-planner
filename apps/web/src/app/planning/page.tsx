@@ -183,9 +183,16 @@ function proposalLabel(p: Proposal) {
 }
 
 function dailyMinutes(plan: StudyDraft) {
+  const fallback = "分钟分配待核对";
   const totals = plan.daily_hours.map(() => 0);
-  for (const task of plan.tasks) totals[task.day - 1] += Math.round(task.hours * 60);
-  return totals.join("/");
+  if (!totals.length) return fallback;
+  for (const { day, hours } of plan.tasks) {
+    if (!Number.isInteger(day) || day < 1 || day > totals.length) return fallback;
+    if (!Number.isFinite(hours) || hours < 0) return fallback;
+    totals[day - 1] += Math.round(hours * 60);
+    if (!Number.isFinite(totals[day - 1])) return fallback;
+  }
+  return totals.join("/") + " 分钟";
 }
 
 function ProposalHistory({ proposals, resources, locked, onProposed }: {
@@ -209,7 +216,7 @@ function ProposalHistory({ proposals, resources, locked, onProposed }: {
   }
   return proposals.map(p => (
     <p key={p.id}>
-      {proposalLabel(p)} · {dailyMinutes(p.plan)} 分钟 · {p.plan.reason}{" "}
+      {proposalLabel(p)} · {dailyMinutes(p.plan)} · {p.plan.reason}{" "}
       <button disabled={locked} onClick={() => p.status === "proposed" ? onProposed(p) : setSelected(p.id)}>
         查看这份建议
       </button>
