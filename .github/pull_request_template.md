@@ -1,17 +1,21 @@
-## Summary
+## 需求与边界
 
-<!-- What does this PR do? -->
+关联 Issue、契约编号及变更原因：
+本次修改与保持不变的行为：
 
-## Changes
+## 验证
 
--
+| 命令或走查步骤 | 预期与实际结果 | 退出码或不适用 | 证据 |
+|---|---|---|---|
+| | | | |
 
-## Test plan
+未测范围、已知风险和复验方法：
 
-- [ ] Unit tests pass (`pytest` / `vitest run`)
-- [ ] Added regression tests, or documented API/contract update in PR description
-- [ ] Manual verification (if applicable)
+## AI 与人工分工
 
-## Screenshots
+AI 辅助内容、估算比例及分母（未统计请说明）、排除项：
+本人决策、审查意见与处理提交：
 
-<!-- If UI changes, add before/after screenshots -->
+- [ ] 本人已逐项对照契约和差异，检查失败后状态及敏感信息
+- [ ] 本人已走查主路径与边界，附实际结果或说明不适用原因
+- [ ] 合并前已核对最新提交的 CI 与未解决意见
