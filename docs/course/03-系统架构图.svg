@@ -1,5 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="518" viewBox="0 0 840 518"><title>本地单用户部署 · 规划请求与数据归属</title><rect width="100%" height="100%" rx="16" fill="#102537"/><g font-family="Microsoft YaHei, sans-serif" fill="#fff"><text x="36" y="46" font-size="24">本地单用户部署 · 规划请求与数据归属</text><g transform="translate(30 68)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">浏览器</text><text x="215" y="38" font-size="16">独立试算仅保留在页面　／　规划页提交课程请求</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 154)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">Next.js</text><text x="215" y="38" font-size="16">规划页 → task-budget → 草稿预览，采纳后显式提交</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 240)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">同源 API 代理</text><text x="215" y="38" font-size="16">/api/negotiated-plans/{course_id} → FastAPI</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 326)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">规划服务</text><text x="215" y="38" font-size="16">生成时请求配置的模型，评估和确认由服务端校验</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 412)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">SQLite</text><text x="215" y="38" font-size="16">保存课程、建议与生效版本，按课程读取当前状态</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680"><title>系统架构   /   本地单用户与外部服务边界</title><rect width="1120" height="680" fill="#102537" rx="16"/><g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="46" font-size="26" fill="#f6f9ff">系统架构   /   本地单用户与外部服务边界</text>
+<rect x="30" y="80" width="1060" height="84" rx="10" fill="#244454"/>
+<text x="46" y="112" font-size="20" fill="#96e5ca">OpenTutor 复用层</text>
+<text x="46" y="143" font-size="17" fill="#f6f9ff">课程与用户身份、运行框架、数据库会话</text>
+<rect x="30" y="205" width="335" height="84" rx="10" fill="#244454"/>
+<text x="46" y="237" font-size="20" fill="#96e5ca">三轮增量 · /budget-checker</text>
+<text x="46" y="268" font-size="17" fill="#f6f9ff">纯前端分钟试算，数据不写后端</text>
+<rect x="400" y="205" width="690" height="84" rx="10" fill="#244454"/>
+<text x="416" y="237" font-size="20" fill="#96e5ca">课程原型 /planning ＋ 第三轮 task-budget</text>
+<text x="416" y="268" font-size="17" fill="#f6f9ff">完整任务预览与撤销留在前端，确认走原有规划接口</text>
+<rect x="400" y="335" width="690" height="84" rx="10" fill="#244454"/>
+<text x="416" y="367" font-size="20" fill="#96e5ca">Next.js 同源代理</text>
+<text x="416" y="398" font-size="17" fill="#f6f9ff">/api/negotiated-plans/{course_id} → FastAPI</text>
+<rect x="400" y="465" width="690" height="84" rx="10" fill="#244454"/>
+<text x="416" y="497" font-size="20" fill="#96e5ca">课程原型 · negotiated_planning</text>
+<text x="416" y="528" font-size="17" fill="#f6f9ff">评估预算和依赖，核对版本，处理接受或拒绝</text>
+<rect x="400" y="585" width="690" height="84" rx="10" fill="#244454"/>
+<text x="416" y="617" font-size="20" fill="#96e5ca">SQLite · 本地持久化</text>
+<text x="416" y="648" font-size="17" fill="#f6f9ff">课程、建议与生效版本</text>
+<rect x="30" y="335" width="335" height="84" rx="10" fill="#423b37"/>
+<text x="46" y="367" font-size="20" fill="#ffc77f">外部资源 · Python 官方教程</text>
+<text x="46" y="398" font-size="17" fill="#f6f9ff">学习者点击资料链接后访问</text>
+<rect x="30" y="465" width="335" height="84" rx="10" fill="#423b37"/>
+<text x="46" y="497" font-size="20" fill="#ffc77f">外部 LLM · 按配置调用</text>
+<text x="46" y="528" font-size="17" fill="#f6f9ff">生成建议，不决定是否生效</text>
+<path d="M740 164  L740 204 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<path d="M740 289  L740 334 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<path d="M740 419  L740 464 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<path d="M740 549  L740 584 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<path d="M192 164  L192 204 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<path d="M400 265 H382 V375 L365 375 m8 -7 -8 7 8 7" fill="none" stroke="#ffc77f" stroke-width="2"/>
+<path d="M400 506 H382 L365 506 m8 -7 -8 7 8 7" fill="none" stroke="#ffc77f" stroke-width="2"/>
+</g></svg>

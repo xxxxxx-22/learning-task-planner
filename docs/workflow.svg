@@ -1,7 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="690" viewBox="0 0 840 690"><title>七阶段工作流 · 学习计划调配</title><rect width="100%" height="100%" rx="16" fill="#102537"/><g font-family="Microsoft YaHei, sans-serif" fill="#fff"><text x="36" y="46" font-size="24">七阶段工作流 · 学习计划调配</text><g transform="translate(30 68)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">需求分析</text><text x="215" y="38" font-size="16">Issues　明确验收标准 → 本人确认边界</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 154)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">软件设计</text><text x="215" y="38" font-size="16">原型与架构图　走查预览、撤销和确认</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 240)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">编码实现</text><text x="215" y="38" font-size="16">VS Code + Codex　分支实现，人工核对差异</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 326)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">版本管理</text><text x="215" y="38" font-size="16">Git → GitHub PR　按变更目的小步提交</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 412)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">软件测试</text><text x="215" y="38" font-size="16">Vitest + 页面走查　对照手算预期</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 498)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">质量保障</text><text x="215" y="38" font-size="16">Actions + 人工审查　失败回原分支修复</text><path d="M390 62v21m-6-7 6 7 6-7" stroke="#96e5ca" fill="none" stroke-width="2"/></g>
-<g transform="translate(30 584)"><rect width="780" height="62" rx="9" fill="#1c394a"/><text x="18" y="38" font-size="18" fill="#96e5ca">软件交付</text><text x="215" y="38" font-size="16">main 复验 → 本地部署　反馈回到需求</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="824" viewBox="0 0 1120 824"><title>七阶段工作流   /   从验收条件到交付</title><rect width="1120" height="824" fill="#102537" rx="16"/><g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="46" font-size="26" fill="#f6f9ff">七阶段工作流   /   从验收条件到交付</text>
+<text x="40" y="90" font-size="18" fill="#96e5ca">阶段 · 工具</text>
+<text x="222" y="90" font-size="18" fill="#96e5ca">输入 → 输出</text>
+<text x="490" y="90" font-size="18" fill="#96e5ca">AI 辅助</text>
+<text x="718" y="90" font-size="18" fill="#96e5ca">本人把关</text>
+<rect x="24" y="108" width="880" height="74" rx="10" fill="#1c394a"/>
+<text x="40" y="138" font-size="20" fill="#f6f9ff">1  需求分析</text>
+<text x="40" y="164" font-size="15" fill="#96e5ca">Issues</text>
+<text x="222" y="153" font-size="18" fill="#f6f9ff">反馈 → 规格与验收条件</text>
+<text x="490" y="153" font-size="18" fill="#f6f9ff">列出歧义与反例</text>
+<text x="718" y="153" font-size="18" fill="#f6f9ff">确认边界</text>
+<path d="M460 182  L460 206 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<rect x="24" y="208" width="880" height="74" rx="10" fill="#1c394a"/>
+<text x="40" y="238" font-size="20" fill="#f6f9ff">2  软件设计</text>
+<text x="40" y="264" font-size="15" fill="#96e5ca">原型 · SVG</text>
+<text x="222" y="253" font-size="18" fill="#f6f9ff">规格 → 原型与接口</text>
+<text x="490" y="253" font-size="18" fill="#f6f9ff">比较交互方案</text>
+<text x="718" y="253" font-size="18" fill="#f6f9ff">走查失败路径</text>
+<path d="M460 282  L460 306 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<rect x="24" y="308" width="880" height="74" rx="10" fill="#1c394a"/>
+<text x="40" y="338" font-size="20" fill="#f6f9ff">3  编码实现</text>
+<text x="40" y="364" font-size="15" fill="#96e5ca">VS Code · Codex</text>
+<text x="222" y="353" font-size="18" fill="#f6f9ff">设计 → 实现与测试</text>
+<text x="490" y="353" font-size="18" fill="#f6f9ff">起草小步改动</text>
+<text x="718" y="353" font-size="18" fill="#f6f9ff">复核代码差异</text>
+<path d="M460 382  L460 406 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<rect x="24" y="408" width="880" height="74" rx="10" fill="#1c394a"/>
+<text x="40" y="438" font-size="20" fill="#f6f9ff">4  版本管理</text>
+<text x="40" y="464" font-size="15" fill="#96e5ca">Git · GitHub</text>
+<text x="222" y="453" font-size="18" fill="#f6f9ff">变更 → 提交与 PR</text>
+<text x="490" y="453" font-size="18" fill="#f6f9ff">整理变更说明</text>
+<text x="718" y="453" font-size="18" fill="#f6f9ff">核对暂存范围</text>
+<path d="M460 482  L460 506 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<rect x="24" y="508" width="880" height="74" rx="10" fill="#1c394a"/>
+<text x="40" y="538" font-size="20" fill="#f6f9ff">5  软件测试</text>
+<text x="40" y="564" font-size="15" fill="#96e5ca">Vitest · 浏览器</text>
+<text x="222" y="553" font-size="18" fill="#f6f9ff">用例 → 测试报告</text>
+<text x="490" y="553" font-size="18" fill="#f6f9ff">执行测试并归因</text>
+<text x="718" y="553" font-size="18" fill="#f6f9ff">手算与页面验收</text>
+<path d="M460 582  L460 606 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<rect x="24" y="608" width="880" height="74" rx="10" fill="#1c394a"/>
+<text x="40" y="638" font-size="20" fill="#f6f9ff">6  质量保障</text>
+<text x="40" y="664" font-size="15" fill="#96e5ca">Actions · tsc</text>
+<text x="222" y="653" font-size="18" fill="#f6f9ff">PR → 检查与复验记录</text>
+<text x="490" y="653" font-size="18" fill="#f6f9ff">分析失败日志</text>
+<text x="718" y="653" font-size="18" fill="#f6f9ff">复核后决定合并</text>
+<path d="M460 682  L460 706 m-7 -7 7 7 7 -7" fill="none" stroke="#96e5ca" stroke-width="2"/>
+<rect x="24" y="708" width="880" height="74" rx="10" fill="#1c394a"/>
+<text x="40" y="738" font-size="20" fill="#f6f9ff">7  软件交付</text>
+<text x="40" y="764" font-size="15" fill="#96e5ca">main · Projects</text>
+<text x="222" y="753" font-size="18" fill="#f6f9ff">合并版本 → 软件与说明</text>
+<text x="490" y="753" font-size="18" fill="#f6f9ff">验证安装步骤</text>
+<text x="718" y="753" font-size="18" fill="#f6f9ff">确认可复现</text>
+<path d="M904 645 H950 V345 L905 345 m8 -7 -8 7 8 7" fill="none" stroke="#ffc77f" stroke-width="2"/>
+<text x="960" y="377" font-size="16" fill="#ffc77f">失败返工</text>
+<path d="M904 745 H1070 V145 L905 145 m8 -7 -8 7 8 7" fill="none" stroke="#ffc77f" stroke-width="2"/>
+<text x="992" y="177" font-size="16" fill="#ffc77f">需求变更</text>
+</g></svg>

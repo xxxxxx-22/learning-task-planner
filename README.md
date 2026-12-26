@@ -6,6 +6,10 @@
 
 ## 课程交付导航
 
+> **贡献边界**　OpenTutor 提供课程、用户与运行框架。前期原型已跑通协商规划与版本确认。本人主导三轮预算增量的规则选择、手算、页面验收和合并决策，Codex 辅助实现与测试。三轮依次解决逐日超时识别、分钟调配和整项草稿调配。
+
+[收尾 PR #22](https://github.com/xxxxxx-22/learning-task-planner/pull/22) · [main@2629f0f 检查通过](https://github.com/xxxxxx-22/learning-task-planner/actions/runs/51251970512)
+
 **任务一 · 工作流（40%）**　[七阶段与总结](docs/AI工作流设计.md) · [工具及自动化](docs/工具链配置.md) · [AI 协作契约](prompt_contract.md)
 
 **任务二 · 已有项目实践（60%）**　先读 [安装与使用](docs/course/08-安装部署与使用说明.md)。独立页按分钟试算，规划页按依赖移动完整任务，正式确认前保留当前版本。
@@ -16,6 +20,10 @@
 
 上游资料见 [原 README](README.upstream.md) 和 [许可证](LICENSE)。课程规格与测试记录以本页导航为准。
 
+
+![七阶段与返工路径](docs/workflow.svg)
+
+![模块边界与数据流](docs/course/03-系统架构图.svg)
 
 ## 主规划流程的需求契约
 
