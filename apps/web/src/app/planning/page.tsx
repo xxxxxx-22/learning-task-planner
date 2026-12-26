@@ -8,7 +8,7 @@ import { conciseChanges, sameTaskPlan } from "./change-summary";
 import FocusedEditor from "./focused-editor";
 import TaskBudgetPanel from "./task-budget-panel";
 import { ordered } from "./task-budget";
-import DraftReview from "./draft-review";
+import DraftReview, { PlanDetails } from "./draft-review";
 import {TopicProvider} from "./topic-context";
 import Intake from "./intake";
 import CheckIn from "./check-in";
@@ -168,7 +168,58 @@ function PlanningPageContent() {
     </>}
     {!guided && ready && advanced && <FocusedEditor plan={payload()} resources={resources} onResources={found=>setResources(old=>({...old,...found}))} onCancel={()=>setAdvanced(false)} onApply={next=>{setPreviousDraft(draft);applyDraft(next);setAdvanced(false);setNotice("修改已进入草稿，请检查并确认；生效计划未改变。");}}/>}
     {!guided && ready && <section hidden={tab!=="learning"} style={{maxWidth:1180,margin:"24px auto"}}>{view?.active?<><Diagnostics reminders={<details><summary>检查提醒设置</summary><CheckIn course={course}/></details>} course={course} version={view.version} getDraft={payload} onDraft={next=>{setPreviousDraft(draft);applyDraft(next);setTab("plan");}}/></>:<p>请先确认一个计划，再记录学习情况。</p>}</section>}
-    {!guided && ready && tab==="history" && <section style={{maxWidth:880,margin:"24px auto"}}><h2>协商与计划历史</h2>{rounds.map(r=><p key={r.id}>已存草稿 · {r.plan.goal} <button disabled={locked||r.base_version!==view?.version} onClick={()=>{applyDraft(r.plan);setTab("plan");}}>恢复草稿</button></p>)}{view?.proposals.map(p=><p key={p.id}>{p.status==="accepted"?"已接受":p.status==="rejected"?"已拒绝":"待确认"} · {p.plan.reason}<button disabled={locked} onClick={()=>{applyDraft(p.plan);setPending(p);setAssessment(p.assessment);setTab("plan");}}>查看这份建议</button></p>)}</section>}
+    {!guided && ready && tab==="history" && <section style={{maxWidth:880,margin:"24px auto"}}><h2>协商与计划历史</h2>{rounds.map(r=><p key={r.id}>已存草稿 · {r.plan.goal} <button disabled={locked||r.base_version!==view?.version} onClick={()=>{applyDraft(r.plan);setTab("plan");}}>恢复草稿</button></p>)}
+      <ProposalHistory proposals={view?.proposals ?? []} resources={resources} locked={locked}
+        onProposed={p=>{applyDraft(p.plan);setPending(p);setAssessment(p.assessment);setTab("plan");}} />
+    </section>}
     <footer className={styles.footer}>当前仅支持有限知识点与资源目录。作答反馈是学习线索，平台不保证成绩或目标达成。</footer>
   </div>;
+}
+
+function proposalLabel(p: Proposal) {
+  if (p.status === "accepted" && p.accepted_version !== null) return "已接受 v" + p.accepted_version;
+  const status = p.status === "rejected" ? "已拒绝" : p.status === "accepted" ? "已接受" : "待确认";
+  return status + "（基于 v" + p.base_version + "）";
+}
+
+function dailyMinutes(plan: StudyDraft) {
+  const fallback = "分钟分配待核对";
+  const totals = plan.daily_hours.map(() => 0);
+  if (!totals.length) return fallback;
+  for (const { day, hours } of plan.tasks) {
+    if (!Number.isInteger(day) || day < 1 || day > totals.length) return fallback;
+    if (!Number.isFinite(hours) || hours < 0) return fallback;
+    totals[day - 1] += Math.round(hours * 60);
+    if (!Number.isFinite(totals[day - 1])) return fallback;
+  }
+  return totals.join("/") + " 分钟";
+}
+
+function ProposalHistory({ proposals, resources, locked, onProposed }: {
+  proposals: Proposal[];
+  resources: Record<string, Resource>;
+  locked: boolean;
+  onProposed: (proposal: Proposal) => void;
+}) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const item = proposals.find(p => p.id === selected && p.status !== "proposed");
+  if (item) {
+    const accepted = item.status === "accepted";
+    return <section className={styles.editor}>
+      <h3>{accepted && item.accepted_version !== null
+        ? "历史已接受版本 v" + item.accepted_version
+        : (accepted ? "历史已接受建议" : "历史已拒绝建议") + "（基于 v" + item.base_version + "）"}</h3>
+      <p>{accepted ? "这是当时已接受的计划。" : "这份建议已被拒绝。"}仅供查阅，当前生效计划不变。</p>
+      <button className={styles.secondary} onClick={() => setSelected(null)}>返回历史列表</button>
+      <PlanDetails plan={item.plan} resources={resources} />
+    </section>;
+  }
+  return proposals.map(p => (
+    <p key={p.id}>
+      {proposalLabel(p)} · {dailyMinutes(p.plan)} · {p.plan.reason}{" "}
+      <button disabled={locked} onClick={() => p.status === "proposed" ? onProposed(p) : setSelected(p.id)}>
+        查看这份建议
+      </button>
+    </p>
+  ));
 }
