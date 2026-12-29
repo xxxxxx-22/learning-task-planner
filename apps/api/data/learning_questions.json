@@ -67,5 +67,65 @@
     "source_refs": [
       "https://docs.python.org/zh-cn/3.11/tutorial/controlflow.html#defining-functions"
     ]
+  },
+  "variables-2": {
+    "version": 1,
+    "topic": "variables",
+    "prompt": "x = 4; x += 3。现在 x 是多少？只填数值。",
+    "answer": "7",
+    "basis": "加法赋值把 4 加 3 的结果存回 x。",
+    "resource_ids": [
+      "py-intro"
+    ]
+  },
+  "variables-3": {
+    "version": 1,
+    "topic": "variables",
+    "prompt": "a = 2; b = 5; a, b = b, a。现在 b 是多少？只填数值。",
+    "answer": "2",
+    "basis": "先计算右侧，b 得到原先 a 的值 2。",
+    "resource_ids": [
+      "py-intro"
+    ]
+  },
+  "conditions-2": {
+    "version": 1,
+    "topic": "conditions",
+    "prompt": "x = 5。条件 x >= 5 为真还是假？请回答 真 或 假。",
+    "answer": "真",
+    "basis": "大于等于包含相等的情况。",
+    "resource_ids": [
+      "py-control"
+    ]
+  },
+  "conditions-3": {
+    "version": 1,
+    "topic": "conditions",
+    "prompt": "x = 2。条件 x > 0 and x < 2 为真还是假？请回答 真 或 假。",
+    "answer": "假",
+    "basis": "2 小于 2 不成立，and 要求两边同时为真。",
+    "resource_ids": [
+      "py-control"
+    ]
+  },
+  "loops-2": {
+    "version": 1,
+    "topic": "loops",
+    "prompt": "for i in range(1, 5, 2): print(i) 打印几个数字？只填数值。",
+    "answer": "2",
+    "basis": "从 1 起步长为 2，在 5 前停止，只打印 1 和 3。",
+    "resource_ids": [
+      "py-control"
+    ]
+  },
+  "loops-3": {
+    "version": 1,
+    "topic": "loops",
+    "prompt": "执行后 s 是多少？只填数值。\ns = 0\nfor i in range(4):\n    s += i",
+    "answer": "6",
+    "basis": "依次加上 0、1、2、3，结果为 6。",
+    "resource_ids": [
+      "py-control"
+    ]
   }
 }

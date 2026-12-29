@@ -10,6 +10,7 @@ import TaskBudgetPanel from "./task-budget-panel";
 import { ordered } from "./task-budget";
 import DraftReview, { PlanDetails } from "./draft-review";
 import {TopicProvider} from "./topic-context";
+import type { Results } from "./self-assessment";
 import Intake from "./intake";
 import CheckIn from "./check-in";
 import Diagnostics from "./diagnostics";
@@ -39,6 +40,8 @@ function PlanningPageContent() {
   const [tab,setTab]=useState<"plan"|"learning"|"history">("plan");
   const [advanced,setAdvanced]=useState(false);
   const [previousDraft,setPreviousDraft]=useState<StudyDraft|null>(null);
+  const [visited,setVisited] = useState(false);
+  const [results,setResults] = useState<Results>();
   const [guided, setGuided] = useState(true);
   const [explanation, setExplanation] = useState("");
 
@@ -77,7 +80,7 @@ function PlanningPageContent() {
   useEffect(() => {
     if (!course) return;
     let live = true;
-    setView(null); setTab("plan"); setAdvanced(false); setPreviousDraft(null); setGuided(true); setRounds([]); setBusy("读取课程"); setError(""); applyDraft(copy(EMPTY));
+    setVisited(false); setResults(undefined); setView(null); setTab("plan"); setAdvanced(false); setPreviousDraft(null); setGuided(true); setRounds([]); setBusy("读取课程"); setError(""); applyDraft(copy(EMPTY));
     Promise.all([api<PlanState>(`/negotiated-plans/${course}`),api<typeof rounds>(`/negotiated-plans/${course}/rounds`)]).then(([result,history])=>{
       if(!live)return;setView(result);setRounds(history);
       const saved=result.active || history.find(r=>r.base_version===result.version&&r.plan.tasks.length)?.plan;
@@ -87,6 +90,25 @@ function PlanningPageContent() {
     // applyDraft only updates local form state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course]);
+  function transfer(result: Results) {
+    if (guided) {
+      setResults(result);
+    } else {
+      const previous = draft.evidence.filter(e => e.source.startsWith("诊断对照："));
+      const oldSummary = previous.map(e => e.source).join("；");
+      const existing = draft.evidence.filter(e => !previous.includes(e));
+      const original = draft.background.split("\n").filter(line => !oldSummary || line !== oldSummary).join("\n");
+      const background = original ? original + "\n" + result.summary : result.summary;
+      if (background.length > 1000 || existing.length + result.evidence.length > 20) {
+        setError("当前基础或证据已满，请先整理草稿。原草稿保持不变。");
+        return;
+      }
+      applyDraft({ ...draft, background, evidence: [...existing, ...result.evidence] });
+    }
+    setError("");
+    setTab("plan");
+    setNotice("诊断已带入，未请求模型，生效计划未改变。");
+  }
   function updateTask(index: number, patch: Partial<StudyTask>) {
     change({ ...draft, tasks: draft.tasks.map((t, i) => i === index ? { ...t, ...patch } : t) });
   }
@@ -127,14 +149,14 @@ function PlanningPageContent() {
     </section>
     <div aria-live="polite" role="status">{busy && <p className={styles.info}>{busy}…{busy === "生成建议" && " 可能需要约一分钟，请勿重复提交。"}</p>}{notice && <p className={styles.success}>{notice}</p>}</div>
     {error && <p className={styles.error} role="alert">{error}</p>}
-    {guided && ready && <Intake key={course} busy={locked} onManual={() => {setGuided(false);setAdvanced(true);}} onBuild={async input => { await action("生成建议", async () => {
+    {guided && ready && <div hidden={tab==="learning"}><Intake key={course} results={results} onDiagnose={()=>{setVisited(true);setTab("learning");}} busy={locked} onManual={answers => {if(results) applyDraft({...draft, ...answers, evidence:results.evidence});setGuided(false);setAdvanced(true);}} onBuild={async input => { await action("生成建议", async () => {
       const result = await api<{draft:StudyDraft|null;assessment:Assessment;explanation:string}>(`/negotiated-plans/${course}/suggest`,"POST",input);
       if (!result.draft?.tasks.length) throw new Error("本次未生成任务草稿，你的回答仍保留。可返回检查目标、基础和时间，或选择手动编辑。");
       const candidate={...result.draft,estimated_hours:Math.max(0.1,result.draft.tasks.reduce((sum,t)=>sum+t.hours,0))};
       const checked=await api<Assessment>(`/negotiated-plans/${course}/assess`,"POST",candidate);
       applyDraft(candidate);setAssessment(checked);setExplanation(result.explanation);setGuided(false);setNotice("草稿已生成，尚未生效。请审阅任务、资源及时间冲突后再确认。");
-    }); }} />}
-    {!guided && ready && <nav aria-label="计划工作区" className={styles.actions}>{([['plan','计划'],['learning','学习记录'],['history','历史']] as const).map(([key,label])=><button key={key} disabled={advanced} aria-pressed={tab===key} className={tab===key?undefined:styles.secondary} onClick={()=>{setTab(key);setAdvanced(false);}}>{label}</button>)}</nav>}
+    }); }} /></div>}
+    {!guided && ready && <nav aria-label="计划工作区" className={styles.actions}>{([['plan','计划'],['learning','诊断与学习记录'],['history','历史']] as const).map(([key,label])=><button key={key} disabled={advanced} aria-pressed={tab===key} className={tab===key?undefined:styles.secondary} onClick={()=>{if(key==="learning")setVisited(true);setTab(key);setAdvanced(false);}}>{label}</button>)}</nav>}
     {!guided && ready && !advanced && tab==="plan" && <>
       {draft.tasks.length > 0 && !pending && (
         <div style={{maxWidth:880,margin:"0 auto"}}>
@@ -167,7 +189,13 @@ function PlanningPageContent() {
       </section>
     </>}
     {!guided && ready && advanced && <FocusedEditor plan={payload()} resources={resources} onResources={found=>setResources(old=>({...old,...found}))} onCancel={()=>setAdvanced(false)} onApply={next=>{setPreviousDraft(draft);applyDraft(next);setAdvanced(false);setNotice("修改已进入草稿，请检查并确认；生效计划未改变。");}}/>}
-    {!guided && ready && <section hidden={tab!=="learning"} style={{maxWidth:1180,margin:"24px auto"}}>{view?.active?<><Diagnostics reminders={<details><summary>检查提醒设置</summary><CheckIn course={course}/></details>} course={course} version={view.version} getDraft={payload} onDraft={next=>{setPreviousDraft(draft);applyDraft(next);setTab("plan");}}/></>:<p>请先确认一个计划，再记录学习情况。</p>}</section>}
+    {ready && view && visited && <section hidden={tab!=="learning"} style={{maxWidth:1180,margin:"24px auto"}}>
+      {guided && <button onClick={()=>setTab("plan")}>返回规划问答</button>}
+      <Diagnostics key={course} guided={guided} onTransfer={transfer}
+        reminders={view.active && <details><summary>检查提醒设置</summary><CheckIn course={course}/></details>}
+        course={course} version={view.active ? view.version : 0} getDraft={payload}
+        onDraft={next=>{setPreviousDraft(draft);applyDraft(next);setTab("plan");}}/>
+    </section>}
     {!guided && ready && tab==="history" && <section style={{maxWidth:880,margin:"24px auto"}}><h2>协商与计划历史</h2>{rounds.map(r=><p key={r.id}>已存草稿 · {r.plan.goal} <button disabled={locked||r.base_version!==view?.version} onClick={()=>{applyDraft(r.plan);setTab("plan");}}>恢复草稿</button></p>)}
       <ProposalHistory proposals={view?.proposals ?? []} resources={resources} locked={locked}
         onProposed={p=>{applyDraft(p.plan);setPending(p);setAssessment(p.assessment);setTab("plan");}} />
