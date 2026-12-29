@@ -13,10 +13,16 @@ interface Props {
 
 export default function Calibration({ course, attempts, guided, busy, onTransfer }: Props) {
   const topics = useTopics();
-  const [ratings, setRatings] = useState(() => loadRatings(course));
+  const titles = Object.fromEntries(Object.entries(topics).map(([id, topic]) => [id, topic.title]));
+  if (!Object.keys(titles).length) return null;
+  return <RatingTable {...{ course, attempts, guided, busy, onTransfer, titles }} />;
+}
+
+function RatingTable({ course, attempts, guided, busy, onTransfer, titles }: Props & { titles: Record<string, string> }) {
+  const [ratings, setRatings] = useState(() => loadRatings(course, titles));
   const [volatile, setVolatile] = useState(false);
-  const rows = Object.keys(topics).map(id => compare(id, ratings[id], attempts));
-  const result = exportResults(rows);
+  const rows = Object.keys(titles).map(id => compare(id, ratings[id], attempts));
+  const result = exportResults(rows, titles);
 
   function rate(id: string, value: string) {
     const next = { ...ratings };
@@ -36,7 +42,7 @@ export default function Calibration({ course, attempts, guided, busy, onTransfer
       <table style={{ width: "100%", textAlign: "left", minWidth: 450 }}>
         <thead><tr><th>知识点</th><th>自评</th><th>正确 / 已答</th><th>学习线索</th></tr></thead>
         <tbody>{rows.map(row => {
-          const title = topics[row.topic].title;
+          const title = titles[row.topic];
           return <tr key={row.topic}>
             <th scope="row">{title}</th>
             <td><select aria-label={title + "自评"} value={row.level ?? ""} disabled={busy}
