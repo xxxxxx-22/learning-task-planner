@@ -1,14 +1,79 @@
-# 智能学习任务规划平台
+# 循证学习诊断与协商规划平台
 
-本项目以 OpenTutor 为底座，使用一个真实的学习计划场景验证 AI 辅助的软件开发工作流。学习者说明目标、基础和时间，审阅模型草稿后确认首版，再用学习记录和作答结果预览调整。规则校验时间、资源与版本，用户明确确认后更新生效计划。
+[想知道自己哪里没学会、下一步怎么练？从用户视角开始](#用户视角) · [想核查 AI 软件工程工作流与课程交付证据？跳到开发者视角](#开发者视角)
+
+## 用户视角
+
+**“我知道循环怎么写，可为什么这道题还是错了？”**
+
+如果你正在自学 Python，可以先用一道小题核对自己的判断，再决定今天该学新内容，还是先补一道基础练习。目前支持变量、条件、循环、函数四个主题。
+
+### 1 · 先估一估，再做一道题
+
+你觉得循环已经很熟练。看到 `for i in range(1, 5, 2): print(i)`，你填了 3。题目问的是**打印几次**。打印出的两个数是 1 和 3，答案是 2。先核对自己是否把最后一个数当成了次数，再决定要不要复习步长。
+
+![循环自评熟练，实测 0 / 1。下方显示原答 3、参考答案 2 和评分依据](docs/product/assets/self-assessment-gap.png)
+
+一道错题只提示你可能高估了自己。反过来，自评不熟悉却全部答对，也可以多试几题，核对是否低估了自己。
+
+### 2 · 把错题带回计划
+
+点「带入诊断结果去生成计划」，自评与作答摘要会填进规划问答。此时仍然**尚无计划**。补充目标、完成标准和时间后，再主动请求草稿。核对任务和对应的 Python 官方教程，确认后才开始使用。
+
+![引导页已带入循环的自评与作答摘要，右上角仍为尚无计划](docs/product/assets/intake-with-evidence.png)
+
+### 3 · 学到一半卡住了，拿记录来调整
+
+在「诊断与学习记录」写下实际投入和困难。选取同一知识点的记录和作答，预览补练或缩短重复学习的建议。对评分有疑问，可以留下异议，原答和评分依据会保留。
+
+### 4 · 补练放不下时，再调时间
+
+预算检查会标出排不下的日子。系统按先后依赖移动完整任务。先看哪些任务换了日期，再决定是否接受。确认前，原计划继续生效。
+
+### 已经有聊天助手和待办清单，还需要它吗？
+
+如果只想问一道题或记下截止日期，原来的工具就够用。这里适合希望把**上次为什么答错、这次为什么改计划**放在一起核对的人。
+
+| 需要核对什么 | 通用 AI 对话（如 ChatGPT） | 普通待办清单 | 本平台 |
+|---|---|---|---|
+| 之前学到哪了 | 换对话时可能要重述背景 | 按任务记进度 | 按课程保留计划与作答，自评留在本机浏览器 |
+| 推荐资料可靠吗 | 生成的链接可能有误，需核实 | 自行收藏 | 从已核查的 Python 官方教程目录关联章节 |
+| 为什么要补练 | 需从对话中回找依据 | 自行备注 | 原答、评分依据与异议一同保留 |
+| 改动会覆盖原计划吗 | 自行区分多份回答 | 通常直接编辑任务 | 先预览再确认，旧建议不能覆盖新版 |
+
+比较限于常见用法。**学习效果与相对通用 AI 的实际优势仍需真实对照验证。**
+
+[跟着示例体验](docs/product/产品说明与使用指南.md) · [安装部署与使用说明](docs/course/08-安装部署与使用说明.md) · [对比与试用记录](docs/product/对比与试用记录.md)
+
+---
+
+## 开发者视角
+
+这里核查的是开发过程。开发者定义需求、手算预期、审查差异并决定合并。Codex 辅助起草代码和测试。规划测试验证软件行为，无法说明学习者成绩是否提高。
+
+### 两个时间阶段
+
+**期末交付基线** · [v1.0-course-baseline](https://github.com/xxxxxx-22/learning-task-planner/releases/tag/v1.0-course-baseline) · `1c2c3d0` · 规划测试至 74 项 · [公开验收看板](https://github.com/users/xxxxxx-22/projects/1)
+
+| 课程工作 | 需求和交付 |
+|---|---|
+| 工具链基线 | [Issue #13](https://github.com/xxxxxx-22/learning-task-planner/issues/13) |
+| 逐日预算检查 | [Issue #15](https://github.com/xxxxxx-22/learning-task-planner/issues/15)（事后补录） · [PR #14](https://github.com/xxxxxx-22/learning-task-planner/pull/14) |
+| 分钟调配与撤销 | [Issue #16](https://github.com/xxxxxx-22/learning-task-planner/issues/16) · [PR #17](https://github.com/xxxxxx-22/learning-task-planner/pull/17) |
+| 整项调配与版本隔离 | [Issue #18](https://github.com/xxxxxx-22/learning-task-planner/issues/18) · [PR #19](https://github.com/xxxxxx-22/learning-task-planner/pull/19) |
+| 工程收尾与证据归档 | [Issue #21](https://github.com/xxxxxx-22/learning-task-planner/issues/21) · [PR #22](https://github.com/xxxxxx-22/learning-task-planner/pull/22) · [PR #23](https://github.com/xxxxxx-22/learning-task-planner/pull/23) |
+| 历史展示修复与正式自审 | [Issue #24](https://github.com/xxxxxx-22/learning-task-planner/issues/24) · [PR #25](https://github.com/xxxxxx-22/learning-task-planner/pull/25) |
+
+**汇报反馈后的增量**（不计入上述期末交付）
+
+- [Issue #26](https://github.com/xxxxxx-22/learning-task-planner/issues/26) · [PR #27](https://github.com/xxxxxx-22/learning-task-planner/pull/27) · `1d43453` · [Actions #37](https://github.com/xxxxxx-22/learning-task-planner/actions/runs/52461347365) 规划检查 81 项通过。新增课前自评与实测对照，题库扩至 12 题。
+- [Issue #28](https://github.com/xxxxxx-22/learning-task-planner/issues/28) · [PR #29 · 双视角重构](https://github.com/xxxxxx-22/learning-task-planner/pull/29) · 隔离环境截图、产品指南及试用记录模板。
+
+### 课程交付导航
 
 上游为 [OpenTutor](https://github.com/zijinz456/OpenTutor)，基线提交为 `3afba67fb809e85559d904ee4e901869d60f5eb9`。复用课程、用户和运行框架，课程项目实现协商规划、官方资源关联、错答补练、周期检查和版本确认。保留上游 MIT 许可证。
 
-## 课程交付导航
-
 > **贡献边界**　OpenTutor 提供课程、用户与运行框架。前期原型已跑通协商规划与版本确认。本人主导三轮预算增量的规则选择、手算、页面验收和合并决策，Codex 辅助实现与测试。三轮依次解决逐日超时识别、分钟调配和整项草稿调配。
-
-[收尾 PR #22](https://github.com/xxxxxx-22/learning-task-planner/pull/22) · [main@2629f0f 检查通过](https://github.com/xxxxxx-22/learning-task-planner/actions/runs/51251970512)
 
 **任务一 · 工作流（40%）**　[七阶段与总结](docs/AI工作流设计.md) · [工具及自动化](docs/工具链配置.md) · [AI 协作契约](prompt_contract.md)
 
@@ -16,14 +81,14 @@
 
 [01-需求规格说明书](docs/course/01-需求规格说明书.md) · [02-软件设计文档](docs/course/02-软件设计文档.md) · [03-系统架构图](docs/course/03-系统架构图.svg) · [04-测试用例](docs/course/04-测试用例.md) · [05-测试报告](docs/course/05-测试报告.md) · [06-AI协作与关键交互记录](docs/course/06-AI协作与关键交互记录.md) · [07-代码审查及缺陷跟踪](docs/course/07-代码审查及缺陷跟踪.md) · [08-安装部署与使用说明](docs/course/08-安装部署与使用说明.md) · [09-项目实践总结与个人反思](docs/course/09-项目实践总结与个人反思.md)
 
-[第一轮 PR](https://github.com/xxxxxx-22/learning-task-planner/pull/14) · [第二轮 PR](https://github.com/xxxxxx-22/learning-task-planner/pull/17) · [第三轮 PR](https://github.com/xxxxxx-22/learning-task-planner/pull/19) · [交付收尾](https://github.com/xxxxxx-22/learning-task-planner/issues/21)
-
 上游资料见 [原 README](README.upstream.md) 和 [许可证](LICENSE)。课程规格与测试记录以本页导航为准。
-
 
 ![七阶段与返工路径](docs/workflow.svg)
 
 ![模块边界与数据流](docs/course/03-系统架构图.svg)
+
+<details>
+<summary>展开原课程需求契约 · PL-01～04 与 BUD-01～15</summary>
 
 ## 主规划流程的需求契约
 
@@ -71,3 +136,5 @@
 | 无接收日或无需调配 BUD-10～11 | 仅有 60/75，或每天都在预算内 | 查看结果 | 前者可调 0、缺 15，后者无需调配。都没有可应用的建议 |
 | 输入与时效 BUD-12、14 | 已预览或应用 | 修改输入或增减天数 | 旧建议与撤销失效。输入无效时暂停计算，修正后按当前输入重算 |
 | 用户决定 BUD-13 | 示例为 60/90、90/60 | 先保留，重新查看后应用，再撤销 | 保留时输入不变。应用后计划为 60、90，撤销恢复 90、60。刷新恢复初始示例 |
+
+</details>
