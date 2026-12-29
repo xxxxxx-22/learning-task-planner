@@ -156,7 +156,7 @@ function PlanningPageContent() {
       const checked=await api<Assessment>(`/negotiated-plans/${course}/assess`,"POST",candidate);
       applyDraft(candidate);setAssessment(checked);setExplanation(result.explanation);setGuided(false);setNotice("草稿已生成，尚未生效。请审阅任务、资源及时间冲突后再确认。");
     }); }} /></div>}
-    {!guided && ready && <nav aria-label="计划工作区" className={styles.actions}>{([['plan','计划'],['learning','学习记录'],['history','历史']] as const).map(([key,label])=><button key={key} disabled={advanced} aria-pressed={tab===key} className={tab===key?undefined:styles.secondary} onClick={()=>{if(key==="learning")setVisited(true);setTab(key);setAdvanced(false);}}>{label}</button>)}</nav>}
+    {!guided && ready && <nav aria-label="计划工作区" className={styles.actions}>{([['plan','计划'],['learning','诊断与学习记录'],['history','历史']] as const).map(([key,label])=><button key={key} disabled={advanced} aria-pressed={tab===key} className={tab===key?undefined:styles.secondary} onClick={()=>{if(key==="learning")setVisited(true);setTab(key);setAdvanced(false);}}>{label}</button>)}</nav>}
     {!guided && ready && !advanced && tab==="plan" && <>
       {draft.tasks.length > 0 && !pending && (
         <div style={{maxWidth:880,margin:"0 auto"}}>
