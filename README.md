@@ -67,7 +67,7 @@
 **汇报反馈后的增量**（不计入上述期末交付）
 
 - [Issue #26](https://github.com/xxxxxx-22/learning-task-planner/issues/26) · [PR #27](https://github.com/xxxxxx-22/learning-task-planner/pull/27) · `1d43453` · [Actions #37](https://github.com/xxxxxx-22/learning-task-planner/actions/runs/52461347365) 规划检查 81 项通过。新增课前自评与实测对照，题库扩至 12 题。
-- [Issue #28](https://github.com/xxxxxx-22/learning-task-planner/issues/28) · [本次双视角重构 PR](https://github.com/xxxxxx-22/learning-task-planner/pulls?q=is%3Apr+head%3Adocs%2Fdual-perspective-readme) · 隔离环境截图、产品指南及试用记录模板。
+- [Issue #28](https://github.com/xxxxxx-22/learning-task-planner/issues/28) · [PR #29 · 双视角重构](https://github.com/xxxxxx-22/learning-task-planner/pull/29) · 隔离环境截图、产品指南及试用记录模板。
 
 ### 课程交付导航
 
