@@ -9,7 +9,7 @@ vi.mock("@/lib/api/negotiated-plans", async original => ({
 }));
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   request.mockReset();
   localStorage.clear();
 });
@@ -38,7 +38,8 @@ it("课程隔离，损坏 JSON 与拒绝访问时安全降级", () => {
   expect(loadRatings("b")).toEqual({});
   localStorage.setItem(localStorage.key(0)!, "{");
   expect(loadRatings("a")).toEqual({});
-  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw Error(); });
+  vi.stubGlobal("localStorage", { setItem() { throw Error(); }, getItem() { throw Error(); } });
+  expect(loadRatings("a")).toEqual({});
   expect(saveRatings("a", {})).toBe(false);
 });
 
@@ -62,20 +63,24 @@ it("无首版时可自评作答并带回引导，主动请求前无模型调用�
   fireEvent.click(open);
   fill("循环自评", "proficient");
   fill("学习记录知识点", "loops");
+  await screen.findByLabelText("作答 loops-1");
   fill("作答 loops-1", "1");
+  fireEvent.click(screen.getByText("返回规划问答"));
+  fireEvent.click(open);
+  expect(screen.getByLabelText("作答 loops-1")).toHaveValue("1");
   fireEvent.click(screen.getByLabelText("提交 loops-1"));
   expect(await screen.findByText(/可能高估/)).toBeVisible();
   expect(screen.queryByText("根据反馈调整计划")).toBeNull();
   fireEvent.click(screen.getByText("带入诊断结果去生成计划"));
   expect(screen.getByLabelText("学习目标")).toHaveValue("学循环");
   fireEvent.click(screen.getByText("下一步"));
-  expect((screen.getByLabelText("当前基础") as HTMLTextAreaElement).value).toContain("可能高估");
+  expect(screen.getByText(/将带入当前基础：.*可能高估/)).toBeVisible();
   fireEvent.click(screen.getByText("下一步"));
   fill("完成标准", "独立完成求和");
   fireEvent.click(screen.getByText("下一步"));
   expect(request.mock.calls.filter(c => c[1] === "POST").map(c => c[0])).toEqual(["/negotiated-plans/c/diagnostics"]);
   fireEvent.click(screen.getByText(/请求AI草稿/));
   await waitFor(() => expect(request).toHaveBeenCalledWith("/negotiated-plans/c/suggest", "POST",
-    expect.objectContaining({ evidence: [expect.objectContaining({ topic: "loops", correct: 0, attempted: 1 })] })));
+    expect.objectContaining({ background: expect.stringContaining("可能高估"), evidence: [expect.objectContaining({ topic: "loops", correct: 0, attempted: 1 })] })));
   expect(screen.getByText("尚无计划")).toBeVisible();
 });
